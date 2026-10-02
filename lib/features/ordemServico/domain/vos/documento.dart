@@ -8,22 +8,20 @@ class Documento implements ValueObject {
   Documento(this._value);
 
   @override
-  String? validator(){
+  String? validator() {
+    final digits = toStringOnlyNumbers();
 
-    if(_value.contains('[.\-\/]')){
+    if (digits.isEmpty) return null;
 
-      if(_value.length < 15){
-        if (!CPFValidator.isValid(_value)) {
-          return 'Documento não é válido';
-        }
-      }else{
-        if (!CNPJValidator.isValid(_value)) {
-          return 'Documento não é válido';
-        }
-      }
+    if (digits.length == 11) {
+      return CPFValidator.isValid(digits) ? null : 'Documento não é válido';
     }
 
-    return null;
+    if (digits.length == 14) {
+      return CNPJValidator.isValid(digits) ? null : 'Documento não é válido';
+    }
+
+    return 'Documento incompleto';
   }
 
   @override

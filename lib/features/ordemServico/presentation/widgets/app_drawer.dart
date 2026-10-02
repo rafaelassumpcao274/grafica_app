@@ -7,12 +7,14 @@ class AppDrawer extends StatefulWidget {
   final List<DrawerPage> screens;
   final List<DrawerPage>? financialPages;
   final Function(int) onTap;
+  final VoidCallback? onBackupTap;
 
   const AppDrawer({
     super.key,
     required this.screens,
     required this.onTap,
     this.financialPages,
+    this.onBackupTap,
   });
 
   @override
@@ -72,6 +74,17 @@ class _AppDrawerState extends State<AppDrawer> {
                           ),
                         ),
                       ),
+                    ),
+                  if (widget.onBackupTap != null)
+                    _DrawerItem(
+                      icon: Icons.backup_outlined,
+                      label: 'Backup e Restauração',
+                      onTap: () {
+                        Navigator.of(context).pop();
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          widget.onBackupTap!();
+                        });
+                      },
                     ),
                 ],
               ),

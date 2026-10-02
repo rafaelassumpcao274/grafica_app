@@ -18,6 +18,8 @@ import '../widgets/formato/formato_filter_input.dart';
 import '../widgets/fornecedor/fornecedor_filter_input.dart';
 import '../widgets/ordem_servico/ordem_servico_filter_input.dart';
 import '../widgets/papel/papel_filter_input.dart';
+import '../../../backup/domain/provider/backup_providers.dart';
+import '../../../backup/presentation/pages/backup_page.dart';
 import 'cliente/edit/client_form_page.dart';
 import 'drawer_page.dart';
 import 'ordem_servico/edit/ordem_servico_form_page.dart';
@@ -62,6 +64,7 @@ class AppPage extends ConsumerStatefulWidget {
 class _AppPageState extends ConsumerState<AppPage>
     with SingleTickerProviderStateMixin {
   int currentPageIndex = 0;
+  bool _showConnectBanner = false;
 
   final List<Widget> _screens = [
     OrdemServicoFilterInput(),
@@ -72,7 +75,70 @@ class _AppPageState extends ConsumerState<AppPage>
     FormatoFilterInput(),
   ];
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeRunAutoBackup());
+  }
 
+  /// Roda uma vez por abertura do app: se houver alteração não salva desde
+  /// o último backup (e já tiver passado tempo suficiente), faz o backup
+  /// sozinho em segundo plano. Sem conta Google conectada, só avisa com um
+  /// banner discreto — nunca interrompe o uso do app.
+  Future<void> _maybeRunAutoBackup() async {
+    const minInterval = Duration(hours: 24);
+
+    try {
+      final tracker = await ref.read(backupDirtyTrackerProvider.future);
+      if (!tracker.isDirty) return;
+
+      final lastBackup = await tracker.lastBackupAt();
+      if (lastBackup != null &&
+          DateTime.now().difference(lastBackup) < minInterval) {
+        return;
+      }
+
+      await ref.read(backupInitProvider.future);
+      if (!mounted) return;
+
+      final connected =
+          ref.read(backupViewModelProvider).accountEmail != null;
+      if (!connected) {
+        setState(() => _showConnectBanner = true);
+        return;
+      }
+
+      await ref.read(backupRepositoryProvider).createBackup();
+      await tracker.markBackedUp();
+    } catch (e, stack) {
+      // Silencioso por design: não interrompe o uso do app. Fica só o log
+      // (visível via `flutter run`/`adb logcat`) e o flag continua sujo,
+      // então tenta de novo na próxima abertura.
+      debugPrint('AppPage._maybeRunAutoBackup failed: $e\n$stack');
+    }
+  }
+
+  Widget _buildConnectBanner() {
+    return MaterialBanner(
+      content: const Text(
+          'Você tem alterações não salvas na nuvem. Conecte sua conta Google para fazer backup automático.'),
+      leading: const Icon(Icons.cloud_off_outlined),
+      actions: [
+        TextButton(
+          onPressed: () {
+            setState(() => _showConnectBanner = false);
+            Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const BackupPage()));
+          },
+          child: const Text('Conectar'),
+        ),
+        TextButton(
+          onPressed: () => setState(() => _showConnectBanner = false),
+          child: const Text('Agora não'),
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -125,9 +191,16 @@ class _AppPageState extends ConsumerState<AppPage>
       endDrawer: AppDrawer(
           screens: _screensDrawer,
           financialPages: _financialPages,
-          onTap: (index) => setState(() => currentPageIndex = index)),
+          onTap: (index) => setState(() => currentPageIndex = index),
+          onBackupTap: () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const BackupPage()))),
 
-      body: _getBodyScreen(),
+      body: Column(
+        children: [
+          if (_showConnectBanner) _buildConnectBanner(),
+          Expanded(child: _getBodyScreen()),
+        ],
+      ),
       bottomNavigationBar: CustomBottomNav(
         currentIndex: currentPageIndex,
         onTap: (index) => setState(() => currentPageIndex = index),

@@ -123,7 +123,7 @@ class _ClienteAutocompleteState extends ConsumerState<ClienteAutocomplete> {
       itemBuilder: (p0, item) =>
           ListTile(
         title: Text(item.nomeEmpresa),
-        subtitle: Text(item.documento),
+        subtitle: Text(item.getDocumentFormatted()),
       ),
       isEnabled: widget.enabled,
       isMultiple: false,

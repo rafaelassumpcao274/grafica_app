@@ -52,7 +52,7 @@ class ClienteCard extends StatelessWidget {
                       Text(cliente.nomeEmpresa, style: Theme.of(context).textTheme.titleMedium),
                       if (cliente.documento != null) ...[
                         SizedBox(height: 6),
-                        _buildInfoRow(Icons.art_track, cliente.documento!),
+                        _buildInfoRow(Icons.art_track, cliente.getDocumentFormatted()),
                       ],
                       if (cliente.email != null) ...[
                         SizedBox(height: 4),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../domain/entities/clientes.dart';
+import '../../../../domain/vos/documento.dart';
 import '../../../providers/clientes_provider_refactored.dart';
 
 final clientFormViewModelProvider = ChangeNotifierProvider.autoDispose.family<ClientFormViewModel, String?>((ref, clienteId) {
@@ -73,7 +74,7 @@ class ClientFormViewModel extends ChangeNotifier {
       id: clienteId,
       nomeEmpresa: nameController.text,
       email: emailController.text,
-      documento: cpfController.text,
+      documento: Documento(cpfController.text).toStringOnlyNumbers(),
       telefone: telefoneController.text,
       contato: telefoneController.text,
     );

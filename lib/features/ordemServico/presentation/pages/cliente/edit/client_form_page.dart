@@ -4,19 +4,29 @@ import 'package:unilith_app/features/ordemServico/presentation/widgets/component
 import 'package:unilith_app/features/ordemServico/presentation/widgets/components/custom_header_with_btn_back.dart';
 
 import '../../../../domain/entities/clientes.dart';
+import '../../../../domain/vos/documento.dart';
 import '../../../core/theme.dart';
 import '../../../providers/clientes_provider_refactored.dart';
 import '../../../widgets/components/cpf_cnpj_form_field.dart';
 import '../../../widgets/components/custom_text_input.dart';
 import 'client_form_view_model.dart';
 
-class ClientForm extends ConsumerWidget {
+class ClientForm extends ConsumerStatefulWidget {
   final String? clienteId;
 
   const ClientForm({super.key, this.clienteId});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ClientForm> createState() => _ClientFormState();
+}
+
+class _ClientFormState extends ConsumerState<ClientForm> {
+  final _formKey = GlobalKey<FormState>();
+
+  String? get clienteId => widget.clienteId;
+
+  @override
+  Widget build(BuildContext context) {
     final clienteNotifierAsync = ref.watch(clientesNotifierProvider);
 
     return clienteNotifierAsync.when(
@@ -39,7 +49,7 @@ class ClientForm extends ConsumerWidget {
                 SingleChildScrollView(
                   padding: EdgeInsets.all(24),
                   child: Form(
-                  key: GlobalKey<FormState>(),
+                  key: _formKey,
                   child: SingleChildScrollView(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,13 +66,18 @@ class ClientForm extends ConsumerWidget {
                           icon: Icons.alternate_email,
                         ),
                         const SizedBox(height: 16),
-                        CpfCnpjFormField(controller: viewModel.cpfController),
+                        CpfCnpjFormField(
+                          controller: viewModel.cpfController,
+                          validator: (value) =>
+                              Documento(value ?? '').validator(),
+                        ),
                         const SizedBox(height: 16),
 
                         CustomBtn( text: 'Salvar Cliente',
                             onTap: () async {
+                              if (!_formKey.currentState!.validate()) return;
                               await viewModel.saveCliente(clienteId);
-                              Navigator.pop(context);
+                              if (context.mounted) Navigator.pop(context);
                             }),
                       ],
                     ),

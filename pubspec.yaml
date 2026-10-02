@@ -24,6 +24,13 @@ dependencies:
   cpf_cnpj_validator: ^2.0.0
   google_fonts: ^6.1.0
   material_symbols_icons: ^4.2960.0
+  google_sign_in: ^7.2.0
+  sqlite3: ^2.9.0
+  archive: ^4.0.7
+  package_info_plus: ^8.1.1
+  googleapis: ^13.2.0
+  http: ^1.2.0
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:

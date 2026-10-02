@@ -31,10 +31,16 @@ import 'tables/forma_pagamento_table.dart';
 
 part 'app_database.g.dart';
 
+const String _kDatabaseFileName = 'db.sqlite';
+
+Future<File> _databaseFile() async {
+  final dbFolder = await getApplicationDocumentsDirectory();
+  return File(p.join(dbFolder.path, _kDatabaseFileName));
+}
+
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
-    final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'db.sqlite'));
+    final file = await _databaseFile();
     return NativeDatabase(
       file,
       setup: (rawDb) {
@@ -81,9 +87,28 @@ class AppDatabase extends _$AppDatabase {
     return _instance!;
   }
 
+  /// Caminho do arquivo físico do banco (usado pelo backup para localizar
+  /// o `db.sqlite` sem precisar de uma instância aberta do Drift).
+  static Future<File> databaseFile() => _databaseFile();
+
+  /// Fecha a conexão atual e libera a instância singleton, permitindo que
+  /// o arquivo físico seja substituído (restauração de backup) e reaberto
+  /// numa chamada subsequente a [getInstance]. Necessário porque no Windows
+  /// (e em geral) não é possível sobrescrever um arquivo com um handle
+  /// aberto pelo SQLite.
+  static Future<void> closeAndReset() async {
+    final instance = _instance;
+    _instance = null;
+    if (instance != null) {
+      await instance.close();
+    }
+  }
+
+  static const int currentSchemaVersion = 5;
+
   @override
   int get schemaVersion =>
-      5; // v5: adiciona índices de performance nas colunas de FK
+      currentSchemaVersion; // v5: adiciona índices de performance nas colunas de FK
 
   /// Índices nas colunas de FK usadas nos JOINs/WHEREs de
   /// ordemservico_repository_impl.dart e finance_dao.dart. SQLite não
@@ -149,9 +174,15 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(formaPagamentoTable);
       }
 
-      if (from < 4) {
+      if (from == 3) {
         // parcela_table.dataEmissao foi adicionada após a criação inicial
-        // das tabelas financeiras (quem já estava na v3 não tem a coluna).
+        // das tabelas financeiras (quem já estava exatamente na v3 não tem
+        // a coluna). Quem vem de uma versão anterior a 3 já ganhou a
+        // coluna no `createTable` do bloco `from < 3` acima (que usa a
+        // definição atual da tabela) — rodar o ADD COLUMN de novo nesse
+        // caso duplicaria a coluna e quebraria a migração (é exatamente o
+        // que acontece ao restaurar um backup de uma versão bem antiga,
+        // que salta várias versões de uma vez).
         await m.addColumn(parcelaTable, parcelaTable.dataEmissao);
       }
 

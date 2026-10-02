@@ -102,7 +102,7 @@ class _ClienteBootomSheetAutocompleteState
               return cliente.nomeEmpresa;
             },
             subtitleItem: (cliente) {
-              return cliente.documento;
+              return cliente.getDocumentFormatted();
             },
           ),
         );
