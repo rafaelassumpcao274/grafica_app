@@ -4484,6 +4484,2747 @@ class FormaPagamentoTableCompanion
   }
 }
 
+class $DocumentFolderTableTable extends DocumentFolderTable
+    with TableInfo<$DocumentFolderTableTable, DocumentFolderTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DocumentFolderTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _clienteIdMeta =
+      const VerificationMeta('clienteId');
+  @override
+  late final GeneratedColumn<String> clienteId = GeneratedColumn<String>(
+      'cliente_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES clientes_table (id)'));
+  static const VerificationMeta _accountEmailMeta =
+      const VerificationMeta('accountEmail');
+  @override
+  late final GeneratedColumn<String> accountEmail = GeneratedColumn<String>(
+      'account_email', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _driveFolderIdMeta =
+      const VerificationMeta('driveFolderId');
+  @override
+  late final GeneratedColumn<String> driveFolderId = GeneratedColumn<String>(
+      'drive_folder_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'));
+  static const VerificationMeta _folderNameMeta =
+      const VerificationMeta('folderName');
+  @override
+  late final GeneratedColumn<String> folderName = GeneratedColumn<String>(
+      'folder_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _syncStatusMeta =
+      const VerificationMeta('syncStatus');
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+      'sync_status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('SYNCED'));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        clienteId,
+        accountEmail,
+        driveFolderId,
+        folderName,
+        createdAt,
+        updatedAt,
+        syncStatus
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'document_folder_table';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<DocumentFolderTableData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('cliente_id')) {
+      context.handle(_clienteIdMeta,
+          clienteId.isAcceptableOrUnknown(data['cliente_id']!, _clienteIdMeta));
+    } else if (isInserting) {
+      context.missing(_clienteIdMeta);
+    }
+    if (data.containsKey('account_email')) {
+      context.handle(
+          _accountEmailMeta,
+          accountEmail.isAcceptableOrUnknown(
+              data['account_email']!, _accountEmailMeta));
+    } else if (isInserting) {
+      context.missing(_accountEmailMeta);
+    }
+    if (data.containsKey('drive_folder_id')) {
+      context.handle(
+          _driveFolderIdMeta,
+          driveFolderId.isAcceptableOrUnknown(
+              data['drive_folder_id']!, _driveFolderIdMeta));
+    }
+    if (data.containsKey('folder_name')) {
+      context.handle(
+          _folderNameMeta,
+          folderName.isAcceptableOrUnknown(
+              data['folder_name']!, _folderNameMeta));
+    } else if (isInserting) {
+      context.missing(_folderNameMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+          _syncStatusMeta,
+          syncStatus.isAcceptableOrUnknown(
+              data['sync_status']!, _syncStatusMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {clienteId, accountEmail},
+      ];
+  @override
+  DocumentFolderTableData map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DocumentFolderTableData(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      clienteId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}cliente_id'])!,
+      accountEmail: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}account_email'])!,
+      driveFolderId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}drive_folder_id']),
+      folderName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}folder_name'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      syncStatus: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}sync_status'])!,
+    );
+  }
+
+  @override
+  $DocumentFolderTableTable createAlias(String alias) {
+    return $DocumentFolderTableTable(attachedDatabase, alias);
+  }
+}
+
+class DocumentFolderTableData extends DataClass
+    implements Insertable<DocumentFolderTableData> {
+  final int id;
+  final String clienteId;
+
+  /// E-mail da conta Google dona da pasta remota.
+  final String accountEmail;
+  final String? driveFolderId;
+  final String folderName;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final String syncStatus;
+  const DocumentFolderTableData(
+      {required this.id,
+      required this.clienteId,
+      required this.accountEmail,
+      this.driveFolderId,
+      required this.folderName,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.syncStatus});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['cliente_id'] = Variable<String>(clienteId);
+    map['account_email'] = Variable<String>(accountEmail);
+    if (!nullToAbsent || driveFolderId != null) {
+      map['drive_folder_id'] = Variable<String>(driveFolderId);
+    }
+    map['folder_name'] = Variable<String>(folderName);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['sync_status'] = Variable<String>(syncStatus);
+    return map;
+  }
+
+  DocumentFolderTableCompanion toCompanion(bool nullToAbsent) {
+    return DocumentFolderTableCompanion(
+      id: Value(id),
+      clienteId: Value(clienteId),
+      accountEmail: Value(accountEmail),
+      driveFolderId: driveFolderId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(driveFolderId),
+      folderName: Value(folderName),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      syncStatus: Value(syncStatus),
+    );
+  }
+
+  factory DocumentFolderTableData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DocumentFolderTableData(
+      id: serializer.fromJson<int>(json['id']),
+      clienteId: serializer.fromJson<String>(json['clienteId']),
+      accountEmail: serializer.fromJson<String>(json['accountEmail']),
+      driveFolderId: serializer.fromJson<String?>(json['driveFolderId']),
+      folderName: serializer.fromJson<String>(json['folderName']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'clienteId': serializer.toJson<String>(clienteId),
+      'accountEmail': serializer.toJson<String>(accountEmail),
+      'driveFolderId': serializer.toJson<String?>(driveFolderId),
+      'folderName': serializer.toJson<String>(folderName),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+    };
+  }
+
+  DocumentFolderTableData copyWith(
+          {int? id,
+          String? clienteId,
+          String? accountEmail,
+          Value<String?> driveFolderId = const Value.absent(),
+          String? folderName,
+          DateTime? createdAt,
+          DateTime? updatedAt,
+          String? syncStatus}) =>
+      DocumentFolderTableData(
+        id: id ?? this.id,
+        clienteId: clienteId ?? this.clienteId,
+        accountEmail: accountEmail ?? this.accountEmail,
+        driveFolderId:
+            driveFolderId.present ? driveFolderId.value : this.driveFolderId,
+        folderName: folderName ?? this.folderName,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+        syncStatus: syncStatus ?? this.syncStatus,
+      );
+  DocumentFolderTableData copyWithCompanion(DocumentFolderTableCompanion data) {
+    return DocumentFolderTableData(
+      id: data.id.present ? data.id.value : this.id,
+      clienteId: data.clienteId.present ? data.clienteId.value : this.clienteId,
+      accountEmail: data.accountEmail.present
+          ? data.accountEmail.value
+          : this.accountEmail,
+      driveFolderId: data.driveFolderId.present
+          ? data.driveFolderId.value
+          : this.driveFolderId,
+      folderName:
+          data.folderName.present ? data.folderName.value : this.folderName,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      syncStatus:
+          data.syncStatus.present ? data.syncStatus.value : this.syncStatus,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentFolderTableData(')
+          ..write('id: $id, ')
+          ..write('clienteId: $clienteId, ')
+          ..write('accountEmail: $accountEmail, ')
+          ..write('driveFolderId: $driveFolderId, ')
+          ..write('folderName: $folderName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('syncStatus: $syncStatus')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, clienteId, accountEmail, driveFolderId,
+      folderName, createdAt, updatedAt, syncStatus);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DocumentFolderTableData &&
+          other.id == this.id &&
+          other.clienteId == this.clienteId &&
+          other.accountEmail == this.accountEmail &&
+          other.driveFolderId == this.driveFolderId &&
+          other.folderName == this.folderName &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.syncStatus == this.syncStatus);
+}
+
+class DocumentFolderTableCompanion
+    extends UpdateCompanion<DocumentFolderTableData> {
+  final Value<int> id;
+  final Value<String> clienteId;
+  final Value<String> accountEmail;
+  final Value<String?> driveFolderId;
+  final Value<String> folderName;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<String> syncStatus;
+  const DocumentFolderTableCompanion({
+    this.id = const Value.absent(),
+    this.clienteId = const Value.absent(),
+    this.accountEmail = const Value.absent(),
+    this.driveFolderId = const Value.absent(),
+    this.folderName = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+  });
+  DocumentFolderTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String clienteId,
+    required String accountEmail,
+    this.driveFolderId = const Value.absent(),
+    required String folderName,
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+  })  : clienteId = Value(clienteId),
+        accountEmail = Value(accountEmail),
+        folderName = Value(folderName);
+  static Insertable<DocumentFolderTableData> custom({
+    Expression<int>? id,
+    Expression<String>? clienteId,
+    Expression<String>? accountEmail,
+    Expression<String>? driveFolderId,
+    Expression<String>? folderName,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<String>? syncStatus,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (clienteId != null) 'cliente_id': clienteId,
+      if (accountEmail != null) 'account_email': accountEmail,
+      if (driveFolderId != null) 'drive_folder_id': driveFolderId,
+      if (folderName != null) 'folder_name': folderName,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (syncStatus != null) 'sync_status': syncStatus,
+    });
+  }
+
+  DocumentFolderTableCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? clienteId,
+      Value<String>? accountEmail,
+      Value<String?>? driveFolderId,
+      Value<String>? folderName,
+      Value<DateTime>? createdAt,
+      Value<DateTime>? updatedAt,
+      Value<String>? syncStatus}) {
+    return DocumentFolderTableCompanion(
+      id: id ?? this.id,
+      clienteId: clienteId ?? this.clienteId,
+      accountEmail: accountEmail ?? this.accountEmail,
+      driveFolderId: driveFolderId ?? this.driveFolderId,
+      folderName: folderName ?? this.folderName,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      syncStatus: syncStatus ?? this.syncStatus,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (clienteId.present) {
+      map['cliente_id'] = Variable<String>(clienteId.value);
+    }
+    if (accountEmail.present) {
+      map['account_email'] = Variable<String>(accountEmail.value);
+    }
+    if (driveFolderId.present) {
+      map['drive_folder_id'] = Variable<String>(driveFolderId.value);
+    }
+    if (folderName.present) {
+      map['folder_name'] = Variable<String>(folderName.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentFolderTableCompanion(')
+          ..write('id: $id, ')
+          ..write('clienteId: $clienteId, ')
+          ..write('accountEmail: $accountEmail, ')
+          ..write('driveFolderId: $driveFolderId, ')
+          ..write('folderName: $folderName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('syncStatus: $syncStatus')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DocumentTableTable extends DocumentTable
+    with TableInfo<$DocumentTableTable, DocumentTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DocumentTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _remoteKeyMeta =
+      const VerificationMeta('remoteKey');
+  @override
+  late final GeneratedColumn<String> remoteKey = GeneratedColumn<String>(
+      'remote_key', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'));
+  static const VerificationMeta _clienteIdMeta =
+      const VerificationMeta('clienteId');
+  @override
+  late final GeneratedColumn<String> clienteId = GeneratedColumn<String>(
+      'cliente_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES clientes_table (id)'));
+  static const VerificationMeta _folderIdMeta =
+      const VerificationMeta('folderId');
+  @override
+  late final GeneratedColumn<int> folderId = GeneratedColumn<int>(
+      'folder_id', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES document_folder_table (id)'));
+  static const VerificationMeta _driveFileIdMeta =
+      const VerificationMeta('driveFileId');
+  @override
+  late final GeneratedColumn<String> driveFileId = GeneratedColumn<String>(
+      'drive_file_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _originalNameMeta =
+      const VerificationMeta('originalName');
+  @override
+  late final GeneratedColumn<String> originalName = GeneratedColumn<String>(
+      'original_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _storedNameMeta =
+      const VerificationMeta('storedName');
+  @override
+  late final GeneratedColumn<String> storedName = GeneratedColumn<String>(
+      'stored_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _extensionMeta =
+      const VerificationMeta('extension');
+  @override
+  late final GeneratedColumn<String> extension = GeneratedColumn<String>(
+      'extension', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _mimeTypeMeta =
+      const VerificationMeta('mimeType');
+  @override
+  late final GeneratedColumn<String> mimeType = GeneratedColumn<String>(
+      'mime_type', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _fileSizeMeta =
+      const VerificationMeta('fileSize');
+  @override
+  late final GeneratedColumn<int> fileSize = GeneratedColumn<int>(
+      'file_size', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _sha256Meta = const VerificationMeta('sha256');
+  @override
+  late final GeneratedColumn<String> sha256 = GeneratedColumn<String>(
+      'sha256', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _sourceTypeMeta =
+      const VerificationMeta('sourceType');
+  @override
+  late final GeneratedColumn<String> sourceType = GeneratedColumn<String>(
+      'source_type', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('EXTERNAL_IMPORT'));
+  static const VerificationMeta _documentTypeMeta =
+      const VerificationMeta('documentType');
+  @override
+  late final GeneratedColumn<String> documentType = GeneratedColumn<String>(
+      'document_type', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _createdByMeta =
+      const VerificationMeta('createdBy');
+  @override
+  late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
+      'created_by', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _syncStatusMeta =
+      const VerificationMeta('syncStatus');
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+      'sync_status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('PENDING_UPLOAD'));
+  static const VerificationMeta _lastSyncedAtMeta =
+      const VerificationMeta('lastSyncedAt');
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+      'last_synced_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _localPathMeta =
+      const VerificationMeta('localPath');
+  @override
+  late final GeneratedColumn<String> localPath = GeneratedColumn<String>(
+      'local_path', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        remoteKey,
+        clienteId,
+        folderId,
+        driveFileId,
+        originalName,
+        storedName,
+        extension,
+        mimeType,
+        fileSize,
+        sha256,
+        sourceType,
+        documentType,
+        createdBy,
+        createdAt,
+        updatedAt,
+        deletedAt,
+        syncStatus,
+        lastSyncedAt,
+        localPath
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'document_table';
+  @override
+  VerificationContext validateIntegrity(Insertable<DocumentTableData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('remote_key')) {
+      context.handle(_remoteKeyMeta,
+          remoteKey.isAcceptableOrUnknown(data['remote_key']!, _remoteKeyMeta));
+    } else if (isInserting) {
+      context.missing(_remoteKeyMeta);
+    }
+    if (data.containsKey('cliente_id')) {
+      context.handle(_clienteIdMeta,
+          clienteId.isAcceptableOrUnknown(data['cliente_id']!, _clienteIdMeta));
+    } else if (isInserting) {
+      context.missing(_clienteIdMeta);
+    }
+    if (data.containsKey('folder_id')) {
+      context.handle(_folderIdMeta,
+          folderId.isAcceptableOrUnknown(data['folder_id']!, _folderIdMeta));
+    }
+    if (data.containsKey('drive_file_id')) {
+      context.handle(
+          _driveFileIdMeta,
+          driveFileId.isAcceptableOrUnknown(
+              data['drive_file_id']!, _driveFileIdMeta));
+    }
+    if (data.containsKey('original_name')) {
+      context.handle(
+          _originalNameMeta,
+          originalName.isAcceptableOrUnknown(
+              data['original_name']!, _originalNameMeta));
+    } else if (isInserting) {
+      context.missing(_originalNameMeta);
+    }
+    if (data.containsKey('stored_name')) {
+      context.handle(
+          _storedNameMeta,
+          storedName.isAcceptableOrUnknown(
+              data['stored_name']!, _storedNameMeta));
+    } else if (isInserting) {
+      context.missing(_storedNameMeta);
+    }
+    if (data.containsKey('extension')) {
+      context.handle(_extensionMeta,
+          extension.isAcceptableOrUnknown(data['extension']!, _extensionMeta));
+    }
+    if (data.containsKey('mime_type')) {
+      context.handle(_mimeTypeMeta,
+          mimeType.isAcceptableOrUnknown(data['mime_type']!, _mimeTypeMeta));
+    } else if (isInserting) {
+      context.missing(_mimeTypeMeta);
+    }
+    if (data.containsKey('file_size')) {
+      context.handle(_fileSizeMeta,
+          fileSize.isAcceptableOrUnknown(data['file_size']!, _fileSizeMeta));
+    } else if (isInserting) {
+      context.missing(_fileSizeMeta);
+    }
+    if (data.containsKey('sha256')) {
+      context.handle(_sha256Meta,
+          sha256.isAcceptableOrUnknown(data['sha256']!, _sha256Meta));
+    }
+    if (data.containsKey('source_type')) {
+      context.handle(
+          _sourceTypeMeta,
+          sourceType.isAcceptableOrUnknown(
+              data['source_type']!, _sourceTypeMeta));
+    }
+    if (data.containsKey('document_type')) {
+      context.handle(
+          _documentTypeMeta,
+          documentType.isAcceptableOrUnknown(
+              data['document_type']!, _documentTypeMeta));
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(_createdByMeta,
+          createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+          _syncStatusMeta,
+          syncStatus.isAcceptableOrUnknown(
+              data['sync_status']!, _syncStatusMeta));
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+          _lastSyncedAtMeta,
+          lastSyncedAt.isAcceptableOrUnknown(
+              data['last_synced_at']!, _lastSyncedAtMeta));
+    }
+    if (data.containsKey('local_path')) {
+      context.handle(_localPathMeta,
+          localPath.isAcceptableOrUnknown(data['local_path']!, _localPathMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DocumentTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DocumentTableData(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      remoteKey: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}remote_key'])!,
+      clienteId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}cliente_id'])!,
+      folderId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}folder_id']),
+      driveFileId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}drive_file_id']),
+      originalName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}original_name'])!,
+      storedName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}stored_name'])!,
+      extension: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}extension']),
+      mimeType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}mime_type'])!,
+      fileSize: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}file_size'])!,
+      sha256: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}sha256']),
+      sourceType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}source_type'])!,
+      documentType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}document_type']),
+      createdBy: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}created_by']),
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      syncStatus: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}sync_status'])!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}last_synced_at']),
+      localPath: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}local_path']),
+    );
+  }
+
+  @override
+  $DocumentTableTable createAlias(String alias) {
+    return $DocumentTableTable(attachedDatabase, alias);
+  }
+}
+
+class DocumentTableData extends DataClass
+    implements Insertable<DocumentTableData> {
+  final int id;
+
+  /// Chave de idempotência do upload, estável e única mesmo se o banco for
+  /// restaurado de um backup (o `id` inteiro pode se repetir depois disso).
+  final String remoteKey;
+  final String clienteId;
+
+  /// Nulo até a pasta remota do cliente ser criada (criação sob demanda).
+  final int? folderId;
+  final String? driveFileId;
+  final String originalName;
+  final String storedName;
+  final String? extension;
+  final String mimeType;
+  final int fileSize;
+  final String? sha256;
+
+  /// CLIENT_UPLOAD | INTERNAL_CREATION | CLIENT_REVISION | EXTERNAL_IMPORT
+  final String sourceType;
+  final String? documentType;
+  final String? createdBy;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  /// Exclusão lógica.
+  final DateTime? deletedAt;
+
+  /// PENDING_UPLOAD | UPLOADING | SYNCED | SYNC_ERROR | RETRY_PENDING |
+  /// PENDING_DELETE | DELETED
+  final String syncStatus;
+  final DateTime? lastSyncedAt;
+
+  /// Cópia local temporária enquanto o upload não é confirmado; apagada
+  /// (e este campo zerado) depois que o Drive aceita o arquivo.
+  final String? localPath;
+  const DocumentTableData(
+      {required this.id,
+      required this.remoteKey,
+      required this.clienteId,
+      this.folderId,
+      this.driveFileId,
+      required this.originalName,
+      required this.storedName,
+      this.extension,
+      required this.mimeType,
+      required this.fileSize,
+      this.sha256,
+      required this.sourceType,
+      this.documentType,
+      this.createdBy,
+      required this.createdAt,
+      required this.updatedAt,
+      this.deletedAt,
+      required this.syncStatus,
+      this.lastSyncedAt,
+      this.localPath});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['remote_key'] = Variable<String>(remoteKey);
+    map['cliente_id'] = Variable<String>(clienteId);
+    if (!nullToAbsent || folderId != null) {
+      map['folder_id'] = Variable<int>(folderId);
+    }
+    if (!nullToAbsent || driveFileId != null) {
+      map['drive_file_id'] = Variable<String>(driveFileId);
+    }
+    map['original_name'] = Variable<String>(originalName);
+    map['stored_name'] = Variable<String>(storedName);
+    if (!nullToAbsent || extension != null) {
+      map['extension'] = Variable<String>(extension);
+    }
+    map['mime_type'] = Variable<String>(mimeType);
+    map['file_size'] = Variable<int>(fileSize);
+    if (!nullToAbsent || sha256 != null) {
+      map['sha256'] = Variable<String>(sha256);
+    }
+    map['source_type'] = Variable<String>(sourceType);
+    if (!nullToAbsent || documentType != null) {
+      map['document_type'] = Variable<String>(documentType);
+    }
+    if (!nullToAbsent || createdBy != null) {
+      map['created_by'] = Variable<String>(createdBy);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || localPath != null) {
+      map['local_path'] = Variable<String>(localPath);
+    }
+    return map;
+  }
+
+  DocumentTableCompanion toCompanion(bool nullToAbsent) {
+    return DocumentTableCompanion(
+      id: Value(id),
+      remoteKey: Value(remoteKey),
+      clienteId: Value(clienteId),
+      folderId: folderId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(folderId),
+      driveFileId: driveFileId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(driveFileId),
+      originalName: Value(originalName),
+      storedName: Value(storedName),
+      extension: extension == null && nullToAbsent
+          ? const Value.absent()
+          : Value(extension),
+      mimeType: Value(mimeType),
+      fileSize: Value(fileSize),
+      sha256:
+          sha256 == null && nullToAbsent ? const Value.absent() : Value(sha256),
+      sourceType: Value(sourceType),
+      documentType: documentType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(documentType),
+      createdBy: createdBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdBy),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      localPath: localPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(localPath),
+    );
+  }
+
+  factory DocumentTableData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DocumentTableData(
+      id: serializer.fromJson<int>(json['id']),
+      remoteKey: serializer.fromJson<String>(json['remoteKey']),
+      clienteId: serializer.fromJson<String>(json['clienteId']),
+      folderId: serializer.fromJson<int?>(json['folderId']),
+      driveFileId: serializer.fromJson<String?>(json['driveFileId']),
+      originalName: serializer.fromJson<String>(json['originalName']),
+      storedName: serializer.fromJson<String>(json['storedName']),
+      extension: serializer.fromJson<String?>(json['extension']),
+      mimeType: serializer.fromJson<String>(json['mimeType']),
+      fileSize: serializer.fromJson<int>(json['fileSize']),
+      sha256: serializer.fromJson<String?>(json['sha256']),
+      sourceType: serializer.fromJson<String>(json['sourceType']),
+      documentType: serializer.fromJson<String?>(json['documentType']),
+      createdBy: serializer.fromJson<String?>(json['createdBy']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      localPath: serializer.fromJson<String?>(json['localPath']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'remoteKey': serializer.toJson<String>(remoteKey),
+      'clienteId': serializer.toJson<String>(clienteId),
+      'folderId': serializer.toJson<int?>(folderId),
+      'driveFileId': serializer.toJson<String?>(driveFileId),
+      'originalName': serializer.toJson<String>(originalName),
+      'storedName': serializer.toJson<String>(storedName),
+      'extension': serializer.toJson<String?>(extension),
+      'mimeType': serializer.toJson<String>(mimeType),
+      'fileSize': serializer.toJson<int>(fileSize),
+      'sha256': serializer.toJson<String?>(sha256),
+      'sourceType': serializer.toJson<String>(sourceType),
+      'documentType': serializer.toJson<String?>(documentType),
+      'createdBy': serializer.toJson<String?>(createdBy),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'localPath': serializer.toJson<String?>(localPath),
+    };
+  }
+
+  DocumentTableData copyWith(
+          {int? id,
+          String? remoteKey,
+          String? clienteId,
+          Value<int?> folderId = const Value.absent(),
+          Value<String?> driveFileId = const Value.absent(),
+          String? originalName,
+          String? storedName,
+          Value<String?> extension = const Value.absent(),
+          String? mimeType,
+          int? fileSize,
+          Value<String?> sha256 = const Value.absent(),
+          String? sourceType,
+          Value<String?> documentType = const Value.absent(),
+          Value<String?> createdBy = const Value.absent(),
+          DateTime? createdAt,
+          DateTime? updatedAt,
+          Value<DateTime?> deletedAt = const Value.absent(),
+          String? syncStatus,
+          Value<DateTime?> lastSyncedAt = const Value.absent(),
+          Value<String?> localPath = const Value.absent()}) =>
+      DocumentTableData(
+        id: id ?? this.id,
+        remoteKey: remoteKey ?? this.remoteKey,
+        clienteId: clienteId ?? this.clienteId,
+        folderId: folderId.present ? folderId.value : this.folderId,
+        driveFileId: driveFileId.present ? driveFileId.value : this.driveFileId,
+        originalName: originalName ?? this.originalName,
+        storedName: storedName ?? this.storedName,
+        extension: extension.present ? extension.value : this.extension,
+        mimeType: mimeType ?? this.mimeType,
+        fileSize: fileSize ?? this.fileSize,
+        sha256: sha256.present ? sha256.value : this.sha256,
+        sourceType: sourceType ?? this.sourceType,
+        documentType:
+            documentType.present ? documentType.value : this.documentType,
+        createdBy: createdBy.present ? createdBy.value : this.createdBy,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        syncStatus: syncStatus ?? this.syncStatus,
+        lastSyncedAt:
+            lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+        localPath: localPath.present ? localPath.value : this.localPath,
+      );
+  DocumentTableData copyWithCompanion(DocumentTableCompanion data) {
+    return DocumentTableData(
+      id: data.id.present ? data.id.value : this.id,
+      remoteKey: data.remoteKey.present ? data.remoteKey.value : this.remoteKey,
+      clienteId: data.clienteId.present ? data.clienteId.value : this.clienteId,
+      folderId: data.folderId.present ? data.folderId.value : this.folderId,
+      driveFileId:
+          data.driveFileId.present ? data.driveFileId.value : this.driveFileId,
+      originalName: data.originalName.present
+          ? data.originalName.value
+          : this.originalName,
+      storedName:
+          data.storedName.present ? data.storedName.value : this.storedName,
+      extension: data.extension.present ? data.extension.value : this.extension,
+      mimeType: data.mimeType.present ? data.mimeType.value : this.mimeType,
+      fileSize: data.fileSize.present ? data.fileSize.value : this.fileSize,
+      sha256: data.sha256.present ? data.sha256.value : this.sha256,
+      sourceType:
+          data.sourceType.present ? data.sourceType.value : this.sourceType,
+      documentType: data.documentType.present
+          ? data.documentType.value
+          : this.documentType,
+      createdBy: data.createdBy.present ? data.createdBy.value : this.createdBy,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      syncStatus:
+          data.syncStatus.present ? data.syncStatus.value : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      localPath: data.localPath.present ? data.localPath.value : this.localPath,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentTableData(')
+          ..write('id: $id, ')
+          ..write('remoteKey: $remoteKey, ')
+          ..write('clienteId: $clienteId, ')
+          ..write('folderId: $folderId, ')
+          ..write('driveFileId: $driveFileId, ')
+          ..write('originalName: $originalName, ')
+          ..write('storedName: $storedName, ')
+          ..write('extension: $extension, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('fileSize: $fileSize, ')
+          ..write('sha256: $sha256, ')
+          ..write('sourceType: $sourceType, ')
+          ..write('documentType: $documentType, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('localPath: $localPath')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      remoteKey,
+      clienteId,
+      folderId,
+      driveFileId,
+      originalName,
+      storedName,
+      extension,
+      mimeType,
+      fileSize,
+      sha256,
+      sourceType,
+      documentType,
+      createdBy,
+      createdAt,
+      updatedAt,
+      deletedAt,
+      syncStatus,
+      lastSyncedAt,
+      localPath);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DocumentTableData &&
+          other.id == this.id &&
+          other.remoteKey == this.remoteKey &&
+          other.clienteId == this.clienteId &&
+          other.folderId == this.folderId &&
+          other.driveFileId == this.driveFileId &&
+          other.originalName == this.originalName &&
+          other.storedName == this.storedName &&
+          other.extension == this.extension &&
+          other.mimeType == this.mimeType &&
+          other.fileSize == this.fileSize &&
+          other.sha256 == this.sha256 &&
+          other.sourceType == this.sourceType &&
+          other.documentType == this.documentType &&
+          other.createdBy == this.createdBy &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.localPath == this.localPath);
+}
+
+class DocumentTableCompanion extends UpdateCompanion<DocumentTableData> {
+  final Value<int> id;
+  final Value<String> remoteKey;
+  final Value<String> clienteId;
+  final Value<int?> folderId;
+  final Value<String?> driveFileId;
+  final Value<String> originalName;
+  final Value<String> storedName;
+  final Value<String?> extension;
+  final Value<String> mimeType;
+  final Value<int> fileSize;
+  final Value<String?> sha256;
+  final Value<String> sourceType;
+  final Value<String?> documentType;
+  final Value<String?> createdBy;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<String?> localPath;
+  const DocumentTableCompanion({
+    this.id = const Value.absent(),
+    this.remoteKey = const Value.absent(),
+    this.clienteId = const Value.absent(),
+    this.folderId = const Value.absent(),
+    this.driveFileId = const Value.absent(),
+    this.originalName = const Value.absent(),
+    this.storedName = const Value.absent(),
+    this.extension = const Value.absent(),
+    this.mimeType = const Value.absent(),
+    this.fileSize = const Value.absent(),
+    this.sha256 = const Value.absent(),
+    this.sourceType = const Value.absent(),
+    this.documentType = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.localPath = const Value.absent(),
+  });
+  DocumentTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String remoteKey,
+    required String clienteId,
+    this.folderId = const Value.absent(),
+    this.driveFileId = const Value.absent(),
+    required String originalName,
+    required String storedName,
+    this.extension = const Value.absent(),
+    required String mimeType,
+    required int fileSize,
+    this.sha256 = const Value.absent(),
+    this.sourceType = const Value.absent(),
+    this.documentType = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.localPath = const Value.absent(),
+  })  : remoteKey = Value(remoteKey),
+        clienteId = Value(clienteId),
+        originalName = Value(originalName),
+        storedName = Value(storedName),
+        mimeType = Value(mimeType),
+        fileSize = Value(fileSize);
+  static Insertable<DocumentTableData> custom({
+    Expression<int>? id,
+    Expression<String>? remoteKey,
+    Expression<String>? clienteId,
+    Expression<int>? folderId,
+    Expression<String>? driveFileId,
+    Expression<String>? originalName,
+    Expression<String>? storedName,
+    Expression<String>? extension,
+    Expression<String>? mimeType,
+    Expression<int>? fileSize,
+    Expression<String>? sha256,
+    Expression<String>? sourceType,
+    Expression<String>? documentType,
+    Expression<String>? createdBy,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<String>? localPath,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (remoteKey != null) 'remote_key': remoteKey,
+      if (clienteId != null) 'cliente_id': clienteId,
+      if (folderId != null) 'folder_id': folderId,
+      if (driveFileId != null) 'drive_file_id': driveFileId,
+      if (originalName != null) 'original_name': originalName,
+      if (storedName != null) 'stored_name': storedName,
+      if (extension != null) 'extension': extension,
+      if (mimeType != null) 'mime_type': mimeType,
+      if (fileSize != null) 'file_size': fileSize,
+      if (sha256 != null) 'sha256': sha256,
+      if (sourceType != null) 'source_type': sourceType,
+      if (documentType != null) 'document_type': documentType,
+      if (createdBy != null) 'created_by': createdBy,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (localPath != null) 'local_path': localPath,
+    });
+  }
+
+  DocumentTableCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? remoteKey,
+      Value<String>? clienteId,
+      Value<int?>? folderId,
+      Value<String?>? driveFileId,
+      Value<String>? originalName,
+      Value<String>? storedName,
+      Value<String?>? extension,
+      Value<String>? mimeType,
+      Value<int>? fileSize,
+      Value<String?>? sha256,
+      Value<String>? sourceType,
+      Value<String?>? documentType,
+      Value<String?>? createdBy,
+      Value<DateTime>? createdAt,
+      Value<DateTime>? updatedAt,
+      Value<DateTime?>? deletedAt,
+      Value<String>? syncStatus,
+      Value<DateTime?>? lastSyncedAt,
+      Value<String?>? localPath}) {
+    return DocumentTableCompanion(
+      id: id ?? this.id,
+      remoteKey: remoteKey ?? this.remoteKey,
+      clienteId: clienteId ?? this.clienteId,
+      folderId: folderId ?? this.folderId,
+      driveFileId: driveFileId ?? this.driveFileId,
+      originalName: originalName ?? this.originalName,
+      storedName: storedName ?? this.storedName,
+      extension: extension ?? this.extension,
+      mimeType: mimeType ?? this.mimeType,
+      fileSize: fileSize ?? this.fileSize,
+      sha256: sha256 ?? this.sha256,
+      sourceType: sourceType ?? this.sourceType,
+      documentType: documentType ?? this.documentType,
+      createdBy: createdBy ?? this.createdBy,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      localPath: localPath ?? this.localPath,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (remoteKey.present) {
+      map['remote_key'] = Variable<String>(remoteKey.value);
+    }
+    if (clienteId.present) {
+      map['cliente_id'] = Variable<String>(clienteId.value);
+    }
+    if (folderId.present) {
+      map['folder_id'] = Variable<int>(folderId.value);
+    }
+    if (driveFileId.present) {
+      map['drive_file_id'] = Variable<String>(driveFileId.value);
+    }
+    if (originalName.present) {
+      map['original_name'] = Variable<String>(originalName.value);
+    }
+    if (storedName.present) {
+      map['stored_name'] = Variable<String>(storedName.value);
+    }
+    if (extension.present) {
+      map['extension'] = Variable<String>(extension.value);
+    }
+    if (mimeType.present) {
+      map['mime_type'] = Variable<String>(mimeType.value);
+    }
+    if (fileSize.present) {
+      map['file_size'] = Variable<int>(fileSize.value);
+    }
+    if (sha256.present) {
+      map['sha256'] = Variable<String>(sha256.value);
+    }
+    if (sourceType.present) {
+      map['source_type'] = Variable<String>(sourceType.value);
+    }
+    if (documentType.present) {
+      map['document_type'] = Variable<String>(documentType.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<String>(createdBy.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (localPath.present) {
+      map['local_path'] = Variable<String>(localPath.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentTableCompanion(')
+          ..write('id: $id, ')
+          ..write('remoteKey: $remoteKey, ')
+          ..write('clienteId: $clienteId, ')
+          ..write('folderId: $folderId, ')
+          ..write('driveFileId: $driveFileId, ')
+          ..write('originalName: $originalName, ')
+          ..write('storedName: $storedName, ')
+          ..write('extension: $extension, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('fileSize: $fileSize, ')
+          ..write('sha256: $sha256, ')
+          ..write('sourceType: $sourceType, ')
+          ..write('documentType: $documentType, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('localPath: $localPath')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DocumentOsLinkTableTable extends DocumentOsLinkTable
+    with TableInfo<$DocumentOsLinkTableTable, DocumentOsLinkTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DocumentOsLinkTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _documentIdMeta =
+      const VerificationMeta('documentId');
+  @override
+  late final GeneratedColumn<int> documentId = GeneratedColumn<int>(
+      'document_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES document_table (id)'));
+  static const VerificationMeta _ordemServicoIdMeta =
+      const VerificationMeta('ordemServicoId');
+  @override
+  late final GeneratedColumn<int> ordemServicoId = GeneratedColumn<int>(
+      'ordem_servico_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES ordem_servico_table (id)'));
+  static const VerificationMeta _linkedAtMeta =
+      const VerificationMeta('linkedAt');
+  @override
+  late final GeneratedColumn<DateTime> linkedAt = GeneratedColumn<DateTime>(
+      'linked_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _linkedByMeta =
+      const VerificationMeta('linkedBy');
+  @override
+  late final GeneratedColumn<String> linkedBy = GeneratedColumn<String>(
+      'linked_by', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _purposeMeta =
+      const VerificationMeta('purpose');
+  @override
+  late final GeneratedColumn<String> purpose = GeneratedColumn<String>(
+      'purpose', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _approvalStatusMeta =
+      const VerificationMeta('approvalStatus');
+  @override
+  late final GeneratedColumn<String> approvalStatus = GeneratedColumn<String>(
+      'approval_status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('NONE'));
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+      'notes', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        documentId,
+        ordemServicoId,
+        linkedAt,
+        linkedBy,
+        purpose,
+        approvalStatus,
+        notes
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'document_os_link_table';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<DocumentOsLinkTableData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('document_id')) {
+      context.handle(
+          _documentIdMeta,
+          documentId.isAcceptableOrUnknown(
+              data['document_id']!, _documentIdMeta));
+    } else if (isInserting) {
+      context.missing(_documentIdMeta);
+    }
+    if (data.containsKey('ordem_servico_id')) {
+      context.handle(
+          _ordemServicoIdMeta,
+          ordemServicoId.isAcceptableOrUnknown(
+              data['ordem_servico_id']!, _ordemServicoIdMeta));
+    } else if (isInserting) {
+      context.missing(_ordemServicoIdMeta);
+    }
+    if (data.containsKey('linked_at')) {
+      context.handle(_linkedAtMeta,
+          linkedAt.isAcceptableOrUnknown(data['linked_at']!, _linkedAtMeta));
+    }
+    if (data.containsKey('linked_by')) {
+      context.handle(_linkedByMeta,
+          linkedBy.isAcceptableOrUnknown(data['linked_by']!, _linkedByMeta));
+    }
+    if (data.containsKey('purpose')) {
+      context.handle(_purposeMeta,
+          purpose.isAcceptableOrUnknown(data['purpose']!, _purposeMeta));
+    }
+    if (data.containsKey('approval_status')) {
+      context.handle(
+          _approvalStatusMeta,
+          approvalStatus.isAcceptableOrUnknown(
+              data['approval_status']!, _approvalStatusMeta));
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {documentId, ordemServicoId},
+      ];
+  @override
+  DocumentOsLinkTableData map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DocumentOsLinkTableData(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      documentId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}document_id'])!,
+      ordemServicoId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}ordem_servico_id'])!,
+      linkedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}linked_at'])!,
+      linkedBy: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}linked_by']),
+      purpose: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}purpose']),
+      approvalStatus: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}approval_status'])!,
+      notes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}notes']),
+    );
+  }
+
+  @override
+  $DocumentOsLinkTableTable createAlias(String alias) {
+    return $DocumentOsLinkTableTable(attachedDatabase, alias);
+  }
+}
+
+class DocumentOsLinkTableData extends DataClass
+    implements Insertable<DocumentOsLinkTableData> {
+  final int id;
+  final int documentId;
+  final int ordemServicoId;
+  final DateTime linkedAt;
+  final String? linkedBy;
+  final String? purpose;
+
+  /// Reservado para o fluxo de aprovação (etapa posterior).
+  final String approvalStatus;
+  final String? notes;
+  const DocumentOsLinkTableData(
+      {required this.id,
+      required this.documentId,
+      required this.ordemServicoId,
+      required this.linkedAt,
+      this.linkedBy,
+      this.purpose,
+      required this.approvalStatus,
+      this.notes});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['document_id'] = Variable<int>(documentId);
+    map['ordem_servico_id'] = Variable<int>(ordemServicoId);
+    map['linked_at'] = Variable<DateTime>(linkedAt);
+    if (!nullToAbsent || linkedBy != null) {
+      map['linked_by'] = Variable<String>(linkedBy);
+    }
+    if (!nullToAbsent || purpose != null) {
+      map['purpose'] = Variable<String>(purpose);
+    }
+    map['approval_status'] = Variable<String>(approvalStatus);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  DocumentOsLinkTableCompanion toCompanion(bool nullToAbsent) {
+    return DocumentOsLinkTableCompanion(
+      id: Value(id),
+      documentId: Value(documentId),
+      ordemServicoId: Value(ordemServicoId),
+      linkedAt: Value(linkedAt),
+      linkedBy: linkedBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(linkedBy),
+      purpose: purpose == null && nullToAbsent
+          ? const Value.absent()
+          : Value(purpose),
+      approvalStatus: Value(approvalStatus),
+      notes:
+          notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+    );
+  }
+
+  factory DocumentOsLinkTableData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DocumentOsLinkTableData(
+      id: serializer.fromJson<int>(json['id']),
+      documentId: serializer.fromJson<int>(json['documentId']),
+      ordemServicoId: serializer.fromJson<int>(json['ordemServicoId']),
+      linkedAt: serializer.fromJson<DateTime>(json['linkedAt']),
+      linkedBy: serializer.fromJson<String?>(json['linkedBy']),
+      purpose: serializer.fromJson<String?>(json['purpose']),
+      approvalStatus: serializer.fromJson<String>(json['approvalStatus']),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'documentId': serializer.toJson<int>(documentId),
+      'ordemServicoId': serializer.toJson<int>(ordemServicoId),
+      'linkedAt': serializer.toJson<DateTime>(linkedAt),
+      'linkedBy': serializer.toJson<String?>(linkedBy),
+      'purpose': serializer.toJson<String?>(purpose),
+      'approvalStatus': serializer.toJson<String>(approvalStatus),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  DocumentOsLinkTableData copyWith(
+          {int? id,
+          int? documentId,
+          int? ordemServicoId,
+          DateTime? linkedAt,
+          Value<String?> linkedBy = const Value.absent(),
+          Value<String?> purpose = const Value.absent(),
+          String? approvalStatus,
+          Value<String?> notes = const Value.absent()}) =>
+      DocumentOsLinkTableData(
+        id: id ?? this.id,
+        documentId: documentId ?? this.documentId,
+        ordemServicoId: ordemServicoId ?? this.ordemServicoId,
+        linkedAt: linkedAt ?? this.linkedAt,
+        linkedBy: linkedBy.present ? linkedBy.value : this.linkedBy,
+        purpose: purpose.present ? purpose.value : this.purpose,
+        approvalStatus: approvalStatus ?? this.approvalStatus,
+        notes: notes.present ? notes.value : this.notes,
+      );
+  DocumentOsLinkTableData copyWithCompanion(DocumentOsLinkTableCompanion data) {
+    return DocumentOsLinkTableData(
+      id: data.id.present ? data.id.value : this.id,
+      documentId:
+          data.documentId.present ? data.documentId.value : this.documentId,
+      ordemServicoId: data.ordemServicoId.present
+          ? data.ordemServicoId.value
+          : this.ordemServicoId,
+      linkedAt: data.linkedAt.present ? data.linkedAt.value : this.linkedAt,
+      linkedBy: data.linkedBy.present ? data.linkedBy.value : this.linkedBy,
+      purpose: data.purpose.present ? data.purpose.value : this.purpose,
+      approvalStatus: data.approvalStatus.present
+          ? data.approvalStatus.value
+          : this.approvalStatus,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentOsLinkTableData(')
+          ..write('id: $id, ')
+          ..write('documentId: $documentId, ')
+          ..write('ordemServicoId: $ordemServicoId, ')
+          ..write('linkedAt: $linkedAt, ')
+          ..write('linkedBy: $linkedBy, ')
+          ..write('purpose: $purpose, ')
+          ..write('approvalStatus: $approvalStatus, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, documentId, ordemServicoId, linkedAt,
+      linkedBy, purpose, approvalStatus, notes);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DocumentOsLinkTableData &&
+          other.id == this.id &&
+          other.documentId == this.documentId &&
+          other.ordemServicoId == this.ordemServicoId &&
+          other.linkedAt == this.linkedAt &&
+          other.linkedBy == this.linkedBy &&
+          other.purpose == this.purpose &&
+          other.approvalStatus == this.approvalStatus &&
+          other.notes == this.notes);
+}
+
+class DocumentOsLinkTableCompanion
+    extends UpdateCompanion<DocumentOsLinkTableData> {
+  final Value<int> id;
+  final Value<int> documentId;
+  final Value<int> ordemServicoId;
+  final Value<DateTime> linkedAt;
+  final Value<String?> linkedBy;
+  final Value<String?> purpose;
+  final Value<String> approvalStatus;
+  final Value<String?> notes;
+  const DocumentOsLinkTableCompanion({
+    this.id = const Value.absent(),
+    this.documentId = const Value.absent(),
+    this.ordemServicoId = const Value.absent(),
+    this.linkedAt = const Value.absent(),
+    this.linkedBy = const Value.absent(),
+    this.purpose = const Value.absent(),
+    this.approvalStatus = const Value.absent(),
+    this.notes = const Value.absent(),
+  });
+  DocumentOsLinkTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int documentId,
+    required int ordemServicoId,
+    this.linkedAt = const Value.absent(),
+    this.linkedBy = const Value.absent(),
+    this.purpose = const Value.absent(),
+    this.approvalStatus = const Value.absent(),
+    this.notes = const Value.absent(),
+  })  : documentId = Value(documentId),
+        ordemServicoId = Value(ordemServicoId);
+  static Insertable<DocumentOsLinkTableData> custom({
+    Expression<int>? id,
+    Expression<int>? documentId,
+    Expression<int>? ordemServicoId,
+    Expression<DateTime>? linkedAt,
+    Expression<String>? linkedBy,
+    Expression<String>? purpose,
+    Expression<String>? approvalStatus,
+    Expression<String>? notes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (documentId != null) 'document_id': documentId,
+      if (ordemServicoId != null) 'ordem_servico_id': ordemServicoId,
+      if (linkedAt != null) 'linked_at': linkedAt,
+      if (linkedBy != null) 'linked_by': linkedBy,
+      if (purpose != null) 'purpose': purpose,
+      if (approvalStatus != null) 'approval_status': approvalStatus,
+      if (notes != null) 'notes': notes,
+    });
+  }
+
+  DocumentOsLinkTableCompanion copyWith(
+      {Value<int>? id,
+      Value<int>? documentId,
+      Value<int>? ordemServicoId,
+      Value<DateTime>? linkedAt,
+      Value<String?>? linkedBy,
+      Value<String?>? purpose,
+      Value<String>? approvalStatus,
+      Value<String?>? notes}) {
+    return DocumentOsLinkTableCompanion(
+      id: id ?? this.id,
+      documentId: documentId ?? this.documentId,
+      ordemServicoId: ordemServicoId ?? this.ordemServicoId,
+      linkedAt: linkedAt ?? this.linkedAt,
+      linkedBy: linkedBy ?? this.linkedBy,
+      purpose: purpose ?? this.purpose,
+      approvalStatus: approvalStatus ?? this.approvalStatus,
+      notes: notes ?? this.notes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (documentId.present) {
+      map['document_id'] = Variable<int>(documentId.value);
+    }
+    if (ordemServicoId.present) {
+      map['ordem_servico_id'] = Variable<int>(ordemServicoId.value);
+    }
+    if (linkedAt.present) {
+      map['linked_at'] = Variable<DateTime>(linkedAt.value);
+    }
+    if (linkedBy.present) {
+      map['linked_by'] = Variable<String>(linkedBy.value);
+    }
+    if (purpose.present) {
+      map['purpose'] = Variable<String>(purpose.value);
+    }
+    if (approvalStatus.present) {
+      map['approval_status'] = Variable<String>(approvalStatus.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentOsLinkTableCompanion(')
+          ..write('id: $id, ')
+          ..write('documentId: $documentId, ')
+          ..write('ordemServicoId: $ordemServicoId, ')
+          ..write('linkedAt: $linkedAt, ')
+          ..write('linkedBy: $linkedBy, ')
+          ..write('purpose: $purpose, ')
+          ..write('approvalStatus: $approvalStatus, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DocumentSyncQueueTableTable extends DocumentSyncQueueTable
+    with TableInfo<$DocumentSyncQueueTableTable, DocumentSyncQueueTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DocumentSyncQueueTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _documentIdMeta =
+      const VerificationMeta('documentId');
+  @override
+  late final GeneratedColumn<int> documentId = GeneratedColumn<int>(
+      'document_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES document_table (id)'));
+  static const VerificationMeta _operationMeta =
+      const VerificationMeta('operation');
+  @override
+  late final GeneratedColumn<String> operation = GeneratedColumn<String>(
+      'operation', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _payloadMeta =
+      const VerificationMeta('payload');
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+      'payload', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('{}'));
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('PENDING'));
+  static const VerificationMeta _attemptCountMeta =
+      const VerificationMeta('attemptCount');
+  @override
+  late final GeneratedColumn<int> attemptCount = GeneratedColumn<int>(
+      'attempt_count', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _lastErrorMeta =
+      const VerificationMeta('lastError');
+  @override
+  late final GeneratedColumn<String> lastError = GeneratedColumn<String>(
+      'last_error', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _nextAttemptAtMeta =
+      const VerificationMeta('nextAttemptAt');
+  @override
+  late final GeneratedColumn<DateTime> nextAttemptAt =
+      GeneratedColumn<DateTime>('next_attempt_at', aliasedName, true,
+          type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        documentId,
+        operation,
+        payload,
+        status,
+        attemptCount,
+        lastError,
+        createdAt,
+        updatedAt,
+        nextAttemptAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'document_sync_queue_table';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<DocumentSyncQueueTableData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('document_id')) {
+      context.handle(
+          _documentIdMeta,
+          documentId.isAcceptableOrUnknown(
+              data['document_id']!, _documentIdMeta));
+    } else if (isInserting) {
+      context.missing(_documentIdMeta);
+    }
+    if (data.containsKey('operation')) {
+      context.handle(_operationMeta,
+          operation.isAcceptableOrUnknown(data['operation']!, _operationMeta));
+    } else if (isInserting) {
+      context.missing(_operationMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(_payloadMeta,
+          payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta));
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('attempt_count')) {
+      context.handle(
+          _attemptCountMeta,
+          attemptCount.isAcceptableOrUnknown(
+              data['attempt_count']!, _attemptCountMeta));
+    }
+    if (data.containsKey('last_error')) {
+      context.handle(_lastErrorMeta,
+          lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    if (data.containsKey('next_attempt_at')) {
+      context.handle(
+          _nextAttemptAtMeta,
+          nextAttemptAt.isAcceptableOrUnknown(
+              data['next_attempt_at']!, _nextAttemptAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DocumentSyncQueueTableData map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DocumentSyncQueueTableData(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      documentId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}document_id'])!,
+      operation: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}operation'])!,
+      payload: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}payload'])!,
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      attemptCount: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}attempt_count'])!,
+      lastError: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_error']),
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      nextAttemptAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}next_attempt_at']),
+    );
+  }
+
+  @override
+  $DocumentSyncQueueTableTable createAlias(String alias) {
+    return $DocumentSyncQueueTableTable(attachedDatabase, alias);
+  }
+}
+
+class DocumentSyncQueueTableData extends DataClass
+    implements Insertable<DocumentSyncQueueTableData> {
+  final int id;
+  final int documentId;
+
+  /// UPLOAD (demais operações em etapas futuras).
+  final String operation;
+  final String payload;
+
+  /// PENDING | RUNNING | ERROR | DONE
+  final String status;
+  final int attemptCount;
+  final String? lastError;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? nextAttemptAt;
+  const DocumentSyncQueueTableData(
+      {required this.id,
+      required this.documentId,
+      required this.operation,
+      required this.payload,
+      required this.status,
+      required this.attemptCount,
+      this.lastError,
+      required this.createdAt,
+      required this.updatedAt,
+      this.nextAttemptAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['document_id'] = Variable<int>(documentId);
+    map['operation'] = Variable<String>(operation);
+    map['payload'] = Variable<String>(payload);
+    map['status'] = Variable<String>(status);
+    map['attempt_count'] = Variable<int>(attemptCount);
+    if (!nullToAbsent || lastError != null) {
+      map['last_error'] = Variable<String>(lastError);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || nextAttemptAt != null) {
+      map['next_attempt_at'] = Variable<DateTime>(nextAttemptAt);
+    }
+    return map;
+  }
+
+  DocumentSyncQueueTableCompanion toCompanion(bool nullToAbsent) {
+    return DocumentSyncQueueTableCompanion(
+      id: Value(id),
+      documentId: Value(documentId),
+      operation: Value(operation),
+      payload: Value(payload),
+      status: Value(status),
+      attemptCount: Value(attemptCount),
+      lastError: lastError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastError),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      nextAttemptAt: nextAttemptAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextAttemptAt),
+    );
+  }
+
+  factory DocumentSyncQueueTableData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DocumentSyncQueueTableData(
+      id: serializer.fromJson<int>(json['id']),
+      documentId: serializer.fromJson<int>(json['documentId']),
+      operation: serializer.fromJson<String>(json['operation']),
+      payload: serializer.fromJson<String>(json['payload']),
+      status: serializer.fromJson<String>(json['status']),
+      attemptCount: serializer.fromJson<int>(json['attemptCount']),
+      lastError: serializer.fromJson<String?>(json['lastError']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      nextAttemptAt: serializer.fromJson<DateTime?>(json['nextAttemptAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'documentId': serializer.toJson<int>(documentId),
+      'operation': serializer.toJson<String>(operation),
+      'payload': serializer.toJson<String>(payload),
+      'status': serializer.toJson<String>(status),
+      'attemptCount': serializer.toJson<int>(attemptCount),
+      'lastError': serializer.toJson<String?>(lastError),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'nextAttemptAt': serializer.toJson<DateTime?>(nextAttemptAt),
+    };
+  }
+
+  DocumentSyncQueueTableData copyWith(
+          {int? id,
+          int? documentId,
+          String? operation,
+          String? payload,
+          String? status,
+          int? attemptCount,
+          Value<String?> lastError = const Value.absent(),
+          DateTime? createdAt,
+          DateTime? updatedAt,
+          Value<DateTime?> nextAttemptAt = const Value.absent()}) =>
+      DocumentSyncQueueTableData(
+        id: id ?? this.id,
+        documentId: documentId ?? this.documentId,
+        operation: operation ?? this.operation,
+        payload: payload ?? this.payload,
+        status: status ?? this.status,
+        attemptCount: attemptCount ?? this.attemptCount,
+        lastError: lastError.present ? lastError.value : this.lastError,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+        nextAttemptAt:
+            nextAttemptAt.present ? nextAttemptAt.value : this.nextAttemptAt,
+      );
+  DocumentSyncQueueTableData copyWithCompanion(
+      DocumentSyncQueueTableCompanion data) {
+    return DocumentSyncQueueTableData(
+      id: data.id.present ? data.id.value : this.id,
+      documentId:
+          data.documentId.present ? data.documentId.value : this.documentId,
+      operation: data.operation.present ? data.operation.value : this.operation,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      status: data.status.present ? data.status.value : this.status,
+      attemptCount: data.attemptCount.present
+          ? data.attemptCount.value
+          : this.attemptCount,
+      lastError: data.lastError.present ? data.lastError.value : this.lastError,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      nextAttemptAt: data.nextAttemptAt.present
+          ? data.nextAttemptAt.value
+          : this.nextAttemptAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentSyncQueueTableData(')
+          ..write('id: $id, ')
+          ..write('documentId: $documentId, ')
+          ..write('operation: $operation, ')
+          ..write('payload: $payload, ')
+          ..write('status: $status, ')
+          ..write('attemptCount: $attemptCount, ')
+          ..write('lastError: $lastError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('nextAttemptAt: $nextAttemptAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, documentId, operation, payload, status,
+      attemptCount, lastError, createdAt, updatedAt, nextAttemptAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DocumentSyncQueueTableData &&
+          other.id == this.id &&
+          other.documentId == this.documentId &&
+          other.operation == this.operation &&
+          other.payload == this.payload &&
+          other.status == this.status &&
+          other.attemptCount == this.attemptCount &&
+          other.lastError == this.lastError &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.nextAttemptAt == this.nextAttemptAt);
+}
+
+class DocumentSyncQueueTableCompanion
+    extends UpdateCompanion<DocumentSyncQueueTableData> {
+  final Value<int> id;
+  final Value<int> documentId;
+  final Value<String> operation;
+  final Value<String> payload;
+  final Value<String> status;
+  final Value<int> attemptCount;
+  final Value<String?> lastError;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> nextAttemptAt;
+  const DocumentSyncQueueTableCompanion({
+    this.id = const Value.absent(),
+    this.documentId = const Value.absent(),
+    this.operation = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.status = const Value.absent(),
+    this.attemptCount = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.nextAttemptAt = const Value.absent(),
+  });
+  DocumentSyncQueueTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int documentId,
+    required String operation,
+    this.payload = const Value.absent(),
+    this.status = const Value.absent(),
+    this.attemptCount = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.nextAttemptAt = const Value.absent(),
+  })  : documentId = Value(documentId),
+        operation = Value(operation);
+  static Insertable<DocumentSyncQueueTableData> custom({
+    Expression<int>? id,
+    Expression<int>? documentId,
+    Expression<String>? operation,
+    Expression<String>? payload,
+    Expression<String>? status,
+    Expression<int>? attemptCount,
+    Expression<String>? lastError,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? nextAttemptAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (documentId != null) 'document_id': documentId,
+      if (operation != null) 'operation': operation,
+      if (payload != null) 'payload': payload,
+      if (status != null) 'status': status,
+      if (attemptCount != null) 'attempt_count': attemptCount,
+      if (lastError != null) 'last_error': lastError,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (nextAttemptAt != null) 'next_attempt_at': nextAttemptAt,
+    });
+  }
+
+  DocumentSyncQueueTableCompanion copyWith(
+      {Value<int>? id,
+      Value<int>? documentId,
+      Value<String>? operation,
+      Value<String>? payload,
+      Value<String>? status,
+      Value<int>? attemptCount,
+      Value<String?>? lastError,
+      Value<DateTime>? createdAt,
+      Value<DateTime>? updatedAt,
+      Value<DateTime?>? nextAttemptAt}) {
+    return DocumentSyncQueueTableCompanion(
+      id: id ?? this.id,
+      documentId: documentId ?? this.documentId,
+      operation: operation ?? this.operation,
+      payload: payload ?? this.payload,
+      status: status ?? this.status,
+      attemptCount: attemptCount ?? this.attemptCount,
+      lastError: lastError ?? this.lastError,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      nextAttemptAt: nextAttemptAt ?? this.nextAttemptAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (documentId.present) {
+      map['document_id'] = Variable<int>(documentId.value);
+    }
+    if (operation.present) {
+      map['operation'] = Variable<String>(operation.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (attemptCount.present) {
+      map['attempt_count'] = Variable<int>(attemptCount.value);
+    }
+    if (lastError.present) {
+      map['last_error'] = Variable<String>(lastError.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (nextAttemptAt.present) {
+      map['next_attempt_at'] = Variable<DateTime>(nextAttemptAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentSyncQueueTableCompanion(')
+          ..write('id: $id, ')
+          ..write('documentId: $documentId, ')
+          ..write('operation: $operation, ')
+          ..write('payload: $payload, ')
+          ..write('status: $status, ')
+          ..write('attemptCount: $attemptCount, ')
+          ..write('lastError: $lastError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('nextAttemptAt: $nextAttemptAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DocumentEventTableTable extends DocumentEventTable
+    with TableInfo<$DocumentEventTableTable, DocumentEventTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DocumentEventTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _documentIdMeta =
+      const VerificationMeta('documentId');
+  @override
+  late final GeneratedColumn<int> documentId = GeneratedColumn<int>(
+      'document_id', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _ordemServicoIdMeta =
+      const VerificationMeta('ordemServicoId');
+  @override
+  late final GeneratedColumn<int> ordemServicoId = GeneratedColumn<int>(
+      'ordem_servico_id', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _eventTypeMeta =
+      const VerificationMeta('eventType');
+  @override
+  late final GeneratedColumn<String> eventType = GeneratedColumn<String>(
+      'event_type', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+      'user_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _detailsMeta =
+      const VerificationMeta('details');
+  @override
+  late final GeneratedColumn<String> details = GeneratedColumn<String>(
+      'details', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, documentId, ordemServicoId, eventType, userId, details, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'document_event_table';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<DocumentEventTableData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('document_id')) {
+      context.handle(
+          _documentIdMeta,
+          documentId.isAcceptableOrUnknown(
+              data['document_id']!, _documentIdMeta));
+    } else if (isInserting) {
+      context.missing(_documentIdMeta);
+    }
+    if (data.containsKey('ordem_servico_id')) {
+      context.handle(
+          _ordemServicoIdMeta,
+          ordemServicoId.isAcceptableOrUnknown(
+              data['ordem_servico_id']!, _ordemServicoIdMeta));
+    }
+    if (data.containsKey('event_type')) {
+      context.handle(_eventTypeMeta,
+          eventType.isAcceptableOrUnknown(data['event_type']!, _eventTypeMeta));
+    } else if (isInserting) {
+      context.missing(_eventTypeMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(_userIdMeta,
+          userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta));
+    }
+    if (data.containsKey('details')) {
+      context.handle(_detailsMeta,
+          details.isAcceptableOrUnknown(data['details']!, _detailsMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DocumentEventTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DocumentEventTableData(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      documentId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}document_id'])!,
+      ordemServicoId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}ordem_servico_id']),
+      eventType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}event_type'])!,
+      userId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}user_id']),
+      details: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}details']),
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $DocumentEventTableTable createAlias(String alias) {
+    return $DocumentEventTableTable(attachedDatabase, alias);
+  }
+}
+
+class DocumentEventTableData extends DataClass
+    implements Insertable<DocumentEventTableData> {
+  final int id;
+  final int documentId;
+  final int? ordemServicoId;
+  final String eventType;
+  final String? userId;
+
+  /// JSON com detalhes. Nunca guardar tokens nem dados sensíveis.
+  final String? details;
+  final DateTime createdAt;
+  const DocumentEventTableData(
+      {required this.id,
+      required this.documentId,
+      this.ordemServicoId,
+      required this.eventType,
+      this.userId,
+      this.details,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['document_id'] = Variable<int>(documentId);
+    if (!nullToAbsent || ordemServicoId != null) {
+      map['ordem_servico_id'] = Variable<int>(ordemServicoId);
+    }
+    map['event_type'] = Variable<String>(eventType);
+    if (!nullToAbsent || userId != null) {
+      map['user_id'] = Variable<String>(userId);
+    }
+    if (!nullToAbsent || details != null) {
+      map['details'] = Variable<String>(details);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  DocumentEventTableCompanion toCompanion(bool nullToAbsent) {
+    return DocumentEventTableCompanion(
+      id: Value(id),
+      documentId: Value(documentId),
+      ordemServicoId: ordemServicoId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ordemServicoId),
+      eventType: Value(eventType),
+      userId:
+          userId == null && nullToAbsent ? const Value.absent() : Value(userId),
+      details: details == null && nullToAbsent
+          ? const Value.absent()
+          : Value(details),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory DocumentEventTableData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DocumentEventTableData(
+      id: serializer.fromJson<int>(json['id']),
+      documentId: serializer.fromJson<int>(json['documentId']),
+      ordemServicoId: serializer.fromJson<int?>(json['ordemServicoId']),
+      eventType: serializer.fromJson<String>(json['eventType']),
+      userId: serializer.fromJson<String?>(json['userId']),
+      details: serializer.fromJson<String?>(json['details']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'documentId': serializer.toJson<int>(documentId),
+      'ordemServicoId': serializer.toJson<int?>(ordemServicoId),
+      'eventType': serializer.toJson<String>(eventType),
+      'userId': serializer.toJson<String?>(userId),
+      'details': serializer.toJson<String?>(details),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  DocumentEventTableData copyWith(
+          {int? id,
+          int? documentId,
+          Value<int?> ordemServicoId = const Value.absent(),
+          String? eventType,
+          Value<String?> userId = const Value.absent(),
+          Value<String?> details = const Value.absent(),
+          DateTime? createdAt}) =>
+      DocumentEventTableData(
+        id: id ?? this.id,
+        documentId: documentId ?? this.documentId,
+        ordemServicoId:
+            ordemServicoId.present ? ordemServicoId.value : this.ordemServicoId,
+        eventType: eventType ?? this.eventType,
+        userId: userId.present ? userId.value : this.userId,
+        details: details.present ? details.value : this.details,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  DocumentEventTableData copyWithCompanion(DocumentEventTableCompanion data) {
+    return DocumentEventTableData(
+      id: data.id.present ? data.id.value : this.id,
+      documentId:
+          data.documentId.present ? data.documentId.value : this.documentId,
+      ordemServicoId: data.ordemServicoId.present
+          ? data.ordemServicoId.value
+          : this.ordemServicoId,
+      eventType: data.eventType.present ? data.eventType.value : this.eventType,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      details: data.details.present ? data.details.value : this.details,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentEventTableData(')
+          ..write('id: $id, ')
+          ..write('documentId: $documentId, ')
+          ..write('ordemServicoId: $ordemServicoId, ')
+          ..write('eventType: $eventType, ')
+          ..write('userId: $userId, ')
+          ..write('details: $details, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id, documentId, ordemServicoId, eventType, userId, details, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DocumentEventTableData &&
+          other.id == this.id &&
+          other.documentId == this.documentId &&
+          other.ordemServicoId == this.ordemServicoId &&
+          other.eventType == this.eventType &&
+          other.userId == this.userId &&
+          other.details == this.details &&
+          other.createdAt == this.createdAt);
+}
+
+class DocumentEventTableCompanion
+    extends UpdateCompanion<DocumentEventTableData> {
+  final Value<int> id;
+  final Value<int> documentId;
+  final Value<int?> ordemServicoId;
+  final Value<String> eventType;
+  final Value<String?> userId;
+  final Value<String?> details;
+  final Value<DateTime> createdAt;
+  const DocumentEventTableCompanion({
+    this.id = const Value.absent(),
+    this.documentId = const Value.absent(),
+    this.ordemServicoId = const Value.absent(),
+    this.eventType = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.details = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  DocumentEventTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int documentId,
+    this.ordemServicoId = const Value.absent(),
+    required String eventType,
+    this.userId = const Value.absent(),
+    this.details = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  })  : documentId = Value(documentId),
+        eventType = Value(eventType);
+  static Insertable<DocumentEventTableData> custom({
+    Expression<int>? id,
+    Expression<int>? documentId,
+    Expression<int>? ordemServicoId,
+    Expression<String>? eventType,
+    Expression<String>? userId,
+    Expression<String>? details,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (documentId != null) 'document_id': documentId,
+      if (ordemServicoId != null) 'ordem_servico_id': ordemServicoId,
+      if (eventType != null) 'event_type': eventType,
+      if (userId != null) 'user_id': userId,
+      if (details != null) 'details': details,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  DocumentEventTableCompanion copyWith(
+      {Value<int>? id,
+      Value<int>? documentId,
+      Value<int?>? ordemServicoId,
+      Value<String>? eventType,
+      Value<String?>? userId,
+      Value<String?>? details,
+      Value<DateTime>? createdAt}) {
+    return DocumentEventTableCompanion(
+      id: id ?? this.id,
+      documentId: documentId ?? this.documentId,
+      ordemServicoId: ordemServicoId ?? this.ordemServicoId,
+      eventType: eventType ?? this.eventType,
+      userId: userId ?? this.userId,
+      details: details ?? this.details,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (documentId.present) {
+      map['document_id'] = Variable<int>(documentId.value);
+    }
+    if (ordemServicoId.present) {
+      map['ordem_servico_id'] = Variable<int>(ordemServicoId.value);
+    }
+    if (eventType.present) {
+      map['event_type'] = Variable<String>(eventType.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (details.present) {
+      map['details'] = Variable<String>(details.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DocumentEventTableCompanion(')
+          ..write('id: $id, ')
+          ..write('documentId: $documentId, ')
+          ..write('ordemServicoId: $ordemServicoId, ')
+          ..write('eventType: $eventType, ')
+          ..write('userId: $userId, ')
+          ..write('details: $details, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4507,6 +7248,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $DespesaTableTable despesaTable = $DespesaTableTable(this);
   late final $FormaPagamentoTableTable formaPagamentoTable =
       $FormaPagamentoTableTable(this);
+  late final $DocumentFolderTableTable documentFolderTable =
+      $DocumentFolderTableTable(this);
+  late final $DocumentTableTable documentTable = $DocumentTableTable(this);
+  late final $DocumentOsLinkTableTable documentOsLinkTable =
+      $DocumentOsLinkTableTable(this);
+  late final $DocumentSyncQueueTableTable documentSyncQueueTable =
+      $DocumentSyncQueueTableTable(this);
+  late final $DocumentEventTableTable documentEventTable =
+      $DocumentEventTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4525,7 +7275,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         parcelaTable,
         recebimentoTable,
         despesaTable,
-        formaPagamentoTable
+        formaPagamentoTable,
+        documentFolderTable,
+        documentTable,
+        documentOsLinkTable,
+        documentSyncQueueTable,
+        documentEventTable
       ];
 }
 
@@ -5683,6 +8438,39 @@ final class $$ClientesTableTableReferences extends BaseReferences<_$AppDatabase,
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
+
+  static MultiTypedResultKey<$DocumentFolderTableTable,
+      List<DocumentFolderTableData>> _documentFolderTableRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.documentFolderTable,
+          aliasName: $_aliasNameGenerator(
+              db.clientesTable.id, db.documentFolderTable.clienteId));
+
+  $$DocumentFolderTableTableProcessedTableManager get documentFolderTableRefs {
+    final manager = $$DocumentFolderTableTableTableManager(
+            $_db, $_db.documentFolderTable)
+        .filter((f) => f.clienteId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_documentFolderTableRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$DocumentTableTable, List<DocumentTableData>>
+      _documentTableRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.documentTable,
+              aliasName: $_aliasNameGenerator(
+                  db.clientesTable.id, db.documentTable.clienteId));
+
+  $$DocumentTableTableProcessedTableManager get documentTableRefs {
+    final manager = $$DocumentTableTableTableManager($_db, $_db.documentTable)
+        .filter((f) => f.clienteId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_documentTableRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
 }
 
 class $$ClientesTableTableFilterComposer
@@ -5725,6 +8513,48 @@ class $$ClientesTableTableFilterComposer
             $$OrdemServicoTableTableFilterComposer(
               $db: $db,
               $table: $db.ordemServicoTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> documentFolderTableRefs(
+      Expression<bool> Function($$DocumentFolderTableTableFilterComposer f) f) {
+    final $$DocumentFolderTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.documentFolderTable,
+        getReferencedColumn: (t) => t.clienteId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentFolderTableTableFilterComposer(
+              $db: $db,
+              $table: $db.documentFolderTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> documentTableRefs(
+      Expression<bool> Function($$DocumentTableTableFilterComposer f) f) {
+    final $$DocumentTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.clienteId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableFilterComposer(
+              $db: $db,
+              $table: $db.documentTable,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -5810,6 +8640,50 @@ class $$ClientesTableTableAnnotationComposer
                 ));
     return f(composer);
   }
+
+  Expression<T> documentFolderTableRefs<T extends Object>(
+      Expression<T> Function($$DocumentFolderTableTableAnnotationComposer a)
+          f) {
+    final $$DocumentFolderTableTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.documentFolderTable,
+            getReferencedColumn: (t) => t.clienteId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$DocumentFolderTableTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.documentFolderTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<T> documentTableRefs<T extends Object>(
+      Expression<T> Function($$DocumentTableTableAnnotationComposer a) f) {
+    final $$DocumentTableTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.clienteId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableAnnotationComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 }
 
 class $$ClientesTableTableTableManager extends RootTableManager<
@@ -5823,7 +8697,10 @@ class $$ClientesTableTableTableManager extends RootTableManager<
     $$ClientesTableTableUpdateCompanionBuilder,
     (ClientesTableData, $$ClientesTableTableReferences),
     ClientesTableData,
-    PrefetchHooks Function({bool ordemServicoTableRefs})> {
+    PrefetchHooks Function(
+        {bool ordemServicoTableRefs,
+        bool documentFolderTableRefs,
+        bool documentTableRefs})> {
   $$ClientesTableTableTableManager(_$AppDatabase db, $ClientesTableTable table)
       : super(TableManagerState(
           db: db,
@@ -5876,11 +8753,16 @@ class $$ClientesTableTableTableManager extends RootTableManager<
                     $$ClientesTableTableReferences(db, table, e)
                   ))
               .toList(),
-          prefetchHooksCallback: ({ordemServicoTableRefs = false}) {
+          prefetchHooksCallback: (
+              {ordemServicoTableRefs = false,
+              documentFolderTableRefs = false,
+              documentTableRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
-                if (ordemServicoTableRefs) db.ordemServicoTable
+                if (ordemServicoTableRefs) db.ordemServicoTable,
+                if (documentFolderTableRefs) db.documentFolderTable,
+                if (documentTableRefs) db.documentTable
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
@@ -5894,6 +8776,32 @@ class $$ClientesTableTableTableManager extends RootTableManager<
                         managerFromTypedResult: (p0) =>
                             $$ClientesTableTableReferences(db, table, p0)
                                 .ordemServicoTableRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.clienteId == item.id),
+                        typedResults: items),
+                  if (documentFolderTableRefs)
+                    await $_getPrefetchedData<ClientesTableData,
+                            $ClientesTableTable, DocumentFolderTableData>(
+                        currentTable: table,
+                        referencedTable: $$ClientesTableTableReferences
+                            ._documentFolderTableRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$ClientesTableTableReferences(db, table, p0)
+                                .documentFolderTableRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.clienteId == item.id),
+                        typedResults: items),
+                  if (documentTableRefs)
+                    await $_getPrefetchedData<ClientesTableData,
+                            $ClientesTableTable, DocumentTableData>(
+                        currentTable: table,
+                        referencedTable: $$ClientesTableTableReferences
+                            ._documentTableRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$ClientesTableTableReferences(db, table, p0)
+                                .documentTableRefs,
                         referencedItemsForCurrentItem:
                             (item, referencedItems) => referencedItems
                                 .where((e) => e.clienteId == item.id),
@@ -5916,7 +8824,10 @@ typedef $$ClientesTableTableProcessedTableManager = ProcessedTableManager<
     $$ClientesTableTableUpdateCompanionBuilder,
     (ClientesTableData, $$ClientesTableTableReferences),
     ClientesTableData,
-    PrefetchHooks Function({bool ordemServicoTableRefs})>;
+    PrefetchHooks Function(
+        {bool ordemServicoTableRefs,
+        bool documentFolderTableRefs,
+        bool documentTableRefs})>;
 typedef $$OrdemServicoTableTableCreateCompanionBuilder
     = OrdemServicoTableCompanion Function({
   Value<int> id,
@@ -6055,6 +8966,24 @@ final class $$OrdemServicoTableTableReferences extends BaseReferences<
         .filter((f) => f.ordemServicoId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_faturaTableRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$DocumentOsLinkTableTable,
+      List<DocumentOsLinkTableData>> _documentOsLinkTableRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.documentOsLinkTable,
+          aliasName: $_aliasNameGenerator(
+              db.ordemServicoTable.id, db.documentOsLinkTable.ordemServicoId));
+
+  $$DocumentOsLinkTableTableProcessedTableManager get documentOsLinkTableRefs {
+    final manager = $$DocumentOsLinkTableTableTableManager(
+            $_db, $_db.documentOsLinkTable)
+        .filter((f) => f.ordemServicoId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_documentOsLinkTableRefsTable($_db));
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
@@ -6233,6 +9162,27 @@ class $$OrdemServicoTableTableFilterComposer
             $$FaturaTableTableFilterComposer(
               $db: $db,
               $table: $db.faturaTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> documentOsLinkTableRefs(
+      Expression<bool> Function($$DocumentOsLinkTableTableFilterComposer f) f) {
+    final $$DocumentOsLinkTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.documentOsLinkTable,
+        getReferencedColumn: (t) => t.ordemServicoId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentOsLinkTableTableFilterComposer(
+              $db: $db,
+              $table: $db.documentOsLinkTable,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -6532,6 +9482,29 @@ class $$OrdemServicoTableTableAnnotationComposer
             ));
     return f(composer);
   }
+
+  Expression<T> documentOsLinkTableRefs<T extends Object>(
+      Expression<T> Function($$DocumentOsLinkTableTableAnnotationComposer a)
+          f) {
+    final $$DocumentOsLinkTableTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.documentOsLinkTable,
+            getReferencedColumn: (t) => t.ordemServicoId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$DocumentOsLinkTableTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.documentOsLinkTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
 }
 
 class $$OrdemServicoTableTableTableManager extends RootTableManager<
@@ -6551,7 +9524,8 @@ class $$OrdemServicoTableTableTableManager extends RootTableManager<
         bool papelId,
         bool fornecedorOrdemServicoTableRefs,
         bool viaCoresOrdemServicoTableRefs,
-        bool faturaTableRefs})> {
+        bool faturaTableRefs,
+        bool documentOsLinkTableRefs})> {
   $$OrdemServicoTableTableTableManager(
       _$AppDatabase db, $OrdemServicoTableTable table)
       : super(TableManagerState(
@@ -6648,14 +9622,16 @@ class $$OrdemServicoTableTableTableManager extends RootTableManager<
               papelId = false,
               fornecedorOrdemServicoTableRefs = false,
               viaCoresOrdemServicoTableRefs = false,
-              faturaTableRefs = false}) {
+              faturaTableRefs = false,
+              documentOsLinkTableRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
                 if (fornecedorOrdemServicoTableRefs)
                   db.fornecedorOrdemServicoTable,
                 if (viaCoresOrdemServicoTableRefs) db.viaCoresOrdemServicoTable,
-                if (faturaTableRefs) db.faturaTable
+                if (faturaTableRefs) db.faturaTable,
+                if (documentOsLinkTableRefs) db.documentOsLinkTable
               ],
               addJoins: <
                   T extends TableManagerState<
@@ -6749,6 +9725,19 @@ class $$OrdemServicoTableTableTableManager extends RootTableManager<
                         referencedItemsForCurrentItem:
                             (item, referencedItems) => referencedItems
                                 .where((e) => e.ordemServicoId == item.id),
+                        typedResults: items),
+                  if (documentOsLinkTableRefs)
+                    await $_getPrefetchedData<OrdemServicoTableData,
+                            $OrdemServicoTableTable, DocumentOsLinkTableData>(
+                        currentTable: table,
+                        referencedTable: $$OrdemServicoTableTableReferences
+                            ._documentOsLinkTableRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$OrdemServicoTableTableReferences(db, table, p0)
+                                .documentOsLinkTableRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.ordemServicoId == item.id),
                         typedResults: items)
                 ];
               },
@@ -6774,7 +9763,8 @@ typedef $$OrdemServicoTableTableProcessedTableManager = ProcessedTableManager<
         bool papelId,
         bool fornecedorOrdemServicoTableRefs,
         bool viaCoresOrdemServicoTableRefs,
-        bool faturaTableRefs})>;
+        bool faturaTableRefs,
+        bool documentOsLinkTableRefs})>;
 typedef $$FornecedorOrdemServicoTableTableCreateCompanionBuilder
     = FornecedorOrdemServicoTableCompanion Function({
   Value<String> id,
@@ -8810,6 +11800,2104 @@ typedef $$FormaPagamentoTableTableProcessedTableManager = ProcessedTableManager<
     ),
     FormaPagamentoTableData,
     PrefetchHooks Function()>;
+typedef $$DocumentFolderTableTableCreateCompanionBuilder
+    = DocumentFolderTableCompanion Function({
+  Value<int> id,
+  required String clienteId,
+  required String accountEmail,
+  Value<String?> driveFolderId,
+  required String folderName,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<String> syncStatus,
+});
+typedef $$DocumentFolderTableTableUpdateCompanionBuilder
+    = DocumentFolderTableCompanion Function({
+  Value<int> id,
+  Value<String> clienteId,
+  Value<String> accountEmail,
+  Value<String?> driveFolderId,
+  Value<String> folderName,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<String> syncStatus,
+});
+
+final class $$DocumentFolderTableTableReferences extends BaseReferences<
+    _$AppDatabase, $DocumentFolderTableTable, DocumentFolderTableData> {
+  $$DocumentFolderTableTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $ClientesTableTable _clienteIdTable(_$AppDatabase db) =>
+      db.clientesTable.createAlias($_aliasNameGenerator(
+          db.documentFolderTable.clienteId, db.clientesTable.id));
+
+  $$ClientesTableTableProcessedTableManager get clienteId {
+    final $_column = $_itemColumn<String>('cliente_id')!;
+
+    final manager = $$ClientesTableTableTableManager($_db, $_db.clientesTable)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_clienteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$DocumentTableTable, List<DocumentTableData>>
+      _documentTableRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.documentTable,
+              aliasName: $_aliasNameGenerator(
+                  db.documentFolderTable.id, db.documentTable.folderId));
+
+  $$DocumentTableTableProcessedTableManager get documentTableRefs {
+    final manager = $$DocumentTableTableTableManager($_db, $_db.documentTable)
+        .filter((f) => f.folderId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_documentTableRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$DocumentFolderTableTableFilterComposer
+    extends Composer<_$AppDatabase, $DocumentFolderTableTable> {
+  $$DocumentFolderTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get accountEmail => $composableBuilder(
+      column: $table.accountEmail, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get driveFolderId => $composableBuilder(
+      column: $table.driveFolderId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get folderName => $composableBuilder(
+      column: $table.folderName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+      column: $table.syncStatus, builder: (column) => ColumnFilters(column));
+
+  $$ClientesTableTableFilterComposer get clienteId {
+    final $$ClientesTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.clienteId,
+        referencedTable: $db.clientesTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ClientesTableTableFilterComposer(
+              $db: $db,
+              $table: $db.clientesTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<bool> documentTableRefs(
+      Expression<bool> Function($$DocumentTableTableFilterComposer f) f) {
+    final $$DocumentTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.folderId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableFilterComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$DocumentFolderTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $DocumentFolderTableTable> {
+  $$DocumentFolderTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get accountEmail => $composableBuilder(
+      column: $table.accountEmail,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get driveFolderId => $composableBuilder(
+      column: $table.driveFolderId,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get folderName => $composableBuilder(
+      column: $table.folderName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+      column: $table.syncStatus, builder: (column) => ColumnOrderings(column));
+
+  $$ClientesTableTableOrderingComposer get clienteId {
+    final $$ClientesTableTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.clienteId,
+        referencedTable: $db.clientesTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ClientesTableTableOrderingComposer(
+              $db: $db,
+              $table: $db.clientesTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$DocumentFolderTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DocumentFolderTableTable> {
+  $$DocumentFolderTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get accountEmail => $composableBuilder(
+      column: $table.accountEmail, builder: (column) => column);
+
+  GeneratedColumn<String> get driveFolderId => $composableBuilder(
+      column: $table.driveFolderId, builder: (column) => column);
+
+  GeneratedColumn<String> get folderName => $composableBuilder(
+      column: $table.folderName, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+      column: $table.syncStatus, builder: (column) => column);
+
+  $$ClientesTableTableAnnotationComposer get clienteId {
+    final $$ClientesTableTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.clienteId,
+        referencedTable: $db.clientesTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ClientesTableTableAnnotationComposer(
+              $db: $db,
+              $table: $db.clientesTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<T> documentTableRefs<T extends Object>(
+      Expression<T> Function($$DocumentTableTableAnnotationComposer a) f) {
+    final $$DocumentTableTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.folderId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableAnnotationComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$DocumentFolderTableTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $DocumentFolderTableTable,
+    DocumentFolderTableData,
+    $$DocumentFolderTableTableFilterComposer,
+    $$DocumentFolderTableTableOrderingComposer,
+    $$DocumentFolderTableTableAnnotationComposer,
+    $$DocumentFolderTableTableCreateCompanionBuilder,
+    $$DocumentFolderTableTableUpdateCompanionBuilder,
+    (DocumentFolderTableData, $$DocumentFolderTableTableReferences),
+    DocumentFolderTableData,
+    PrefetchHooks Function({bool clienteId, bool documentTableRefs})> {
+  $$DocumentFolderTableTableTableManager(
+      _$AppDatabase db, $DocumentFolderTableTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DocumentFolderTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DocumentFolderTableTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DocumentFolderTableTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> clienteId = const Value.absent(),
+            Value<String> accountEmail = const Value.absent(),
+            Value<String?> driveFolderId = const Value.absent(),
+            Value<String> folderName = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<String> syncStatus = const Value.absent(),
+          }) =>
+              DocumentFolderTableCompanion(
+            id: id,
+            clienteId: clienteId,
+            accountEmail: accountEmail,
+            driveFolderId: driveFolderId,
+            folderName: folderName,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            syncStatus: syncStatus,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String clienteId,
+            required String accountEmail,
+            Value<String?> driveFolderId = const Value.absent(),
+            required String folderName,
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<String> syncStatus = const Value.absent(),
+          }) =>
+              DocumentFolderTableCompanion.insert(
+            id: id,
+            clienteId: clienteId,
+            accountEmail: accountEmail,
+            driveFolderId: driveFolderId,
+            folderName: folderName,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            syncStatus: syncStatus,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$DocumentFolderTableTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {clienteId = false, documentTableRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (documentTableRefs) db.documentTable
+              ],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (clienteId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.clienteId,
+                    referencedTable: $$DocumentFolderTableTableReferences
+                        ._clienteIdTable(db),
+                    referencedColumn: $$DocumentFolderTableTableReferences
+                        ._clienteIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (documentTableRefs)
+                    await $_getPrefetchedData<DocumentFolderTableData,
+                            $DocumentFolderTableTable, DocumentTableData>(
+                        currentTable: table,
+                        referencedTable: $$DocumentFolderTableTableReferences
+                            ._documentTableRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$DocumentFolderTableTableReferences(db, table, p0)
+                                .documentTableRefs,
+                        referencedItemsForCurrentItem: (item,
+                                referencedItems) =>
+                            referencedItems.where((e) => e.folderId == item.id),
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$DocumentFolderTableTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $DocumentFolderTableTable,
+    DocumentFolderTableData,
+    $$DocumentFolderTableTableFilterComposer,
+    $$DocumentFolderTableTableOrderingComposer,
+    $$DocumentFolderTableTableAnnotationComposer,
+    $$DocumentFolderTableTableCreateCompanionBuilder,
+    $$DocumentFolderTableTableUpdateCompanionBuilder,
+    (DocumentFolderTableData, $$DocumentFolderTableTableReferences),
+    DocumentFolderTableData,
+    PrefetchHooks Function({bool clienteId, bool documentTableRefs})>;
+typedef $$DocumentTableTableCreateCompanionBuilder = DocumentTableCompanion
+    Function({
+  Value<int> id,
+  required String remoteKey,
+  required String clienteId,
+  Value<int?> folderId,
+  Value<String?> driveFileId,
+  required String originalName,
+  required String storedName,
+  Value<String?> extension,
+  required String mimeType,
+  required int fileSize,
+  Value<String?> sha256,
+  Value<String> sourceType,
+  Value<String?> documentType,
+  Value<String?> createdBy,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<String> syncStatus,
+  Value<DateTime?> lastSyncedAt,
+  Value<String?> localPath,
+});
+typedef $$DocumentTableTableUpdateCompanionBuilder = DocumentTableCompanion
+    Function({
+  Value<int> id,
+  Value<String> remoteKey,
+  Value<String> clienteId,
+  Value<int?> folderId,
+  Value<String?> driveFileId,
+  Value<String> originalName,
+  Value<String> storedName,
+  Value<String?> extension,
+  Value<String> mimeType,
+  Value<int> fileSize,
+  Value<String?> sha256,
+  Value<String> sourceType,
+  Value<String?> documentType,
+  Value<String?> createdBy,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<String> syncStatus,
+  Value<DateTime?> lastSyncedAt,
+  Value<String?> localPath,
+});
+
+final class $$DocumentTableTableReferences extends BaseReferences<_$AppDatabase,
+    $DocumentTableTable, DocumentTableData> {
+  $$DocumentTableTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $ClientesTableTable _clienteIdTable(_$AppDatabase db) =>
+      db.clientesTable.createAlias($_aliasNameGenerator(
+          db.documentTable.clienteId, db.clientesTable.id));
+
+  $$ClientesTableTableProcessedTableManager get clienteId {
+    final $_column = $_itemColumn<String>('cliente_id')!;
+
+    final manager = $$ClientesTableTableTableManager($_db, $_db.clientesTable)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_clienteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $DocumentFolderTableTable _folderIdTable(_$AppDatabase db) =>
+      db.documentFolderTable.createAlias($_aliasNameGenerator(
+          db.documentTable.folderId, db.documentFolderTable.id));
+
+  $$DocumentFolderTableTableProcessedTableManager? get folderId {
+    final $_column = $_itemColumn<int>('folder_id');
+    if ($_column == null) return null;
+    final manager =
+        $$DocumentFolderTableTableTableManager($_db, $_db.documentFolderTable)
+            .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_folderIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$DocumentOsLinkTableTable,
+      List<DocumentOsLinkTableData>> _documentOsLinkTableRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.documentOsLinkTable,
+          aliasName: $_aliasNameGenerator(
+              db.documentTable.id, db.documentOsLinkTable.documentId));
+
+  $$DocumentOsLinkTableTableProcessedTableManager get documentOsLinkTableRefs {
+    final manager =
+        $$DocumentOsLinkTableTableTableManager($_db, $_db.documentOsLinkTable)
+            .filter((f) => f.documentId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_documentOsLinkTableRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$DocumentSyncQueueTableTable,
+      List<DocumentSyncQueueTableData>> _documentSyncQueueTableRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.documentSyncQueueTable,
+          aliasName: $_aliasNameGenerator(
+              db.documentTable.id, db.documentSyncQueueTable.documentId));
+
+  $$DocumentSyncQueueTableTableProcessedTableManager
+      get documentSyncQueueTableRefs {
+    final manager = $$DocumentSyncQueueTableTableTableManager(
+            $_db, $_db.documentSyncQueueTable)
+        .filter((f) => f.documentId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_documentSyncQueueTableRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$DocumentTableTableFilterComposer
+    extends Composer<_$AppDatabase, $DocumentTableTable> {
+  $$DocumentTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get remoteKey => $composableBuilder(
+      column: $table.remoteKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get driveFileId => $composableBuilder(
+      column: $table.driveFileId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get originalName => $composableBuilder(
+      column: $table.originalName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get storedName => $composableBuilder(
+      column: $table.storedName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get extension => $composableBuilder(
+      column: $table.extension, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get mimeType => $composableBuilder(
+      column: $table.mimeType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get fileSize => $composableBuilder(
+      column: $table.fileSize, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get sha256 => $composableBuilder(
+      column: $table.sha256, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get sourceType => $composableBuilder(
+      column: $table.sourceType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get documentType => $composableBuilder(
+      column: $table.documentType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get createdBy => $composableBuilder(
+      column: $table.createdBy, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+      column: $table.syncStatus, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+      column: $table.lastSyncedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get localPath => $composableBuilder(
+      column: $table.localPath, builder: (column) => ColumnFilters(column));
+
+  $$ClientesTableTableFilterComposer get clienteId {
+    final $$ClientesTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.clienteId,
+        referencedTable: $db.clientesTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ClientesTableTableFilterComposer(
+              $db: $db,
+              $table: $db.clientesTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$DocumentFolderTableTableFilterComposer get folderId {
+    final $$DocumentFolderTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.folderId,
+        referencedTable: $db.documentFolderTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentFolderTableTableFilterComposer(
+              $db: $db,
+              $table: $db.documentFolderTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<bool> documentOsLinkTableRefs(
+      Expression<bool> Function($$DocumentOsLinkTableTableFilterComposer f) f) {
+    final $$DocumentOsLinkTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.documentOsLinkTable,
+        getReferencedColumn: (t) => t.documentId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentOsLinkTableTableFilterComposer(
+              $db: $db,
+              $table: $db.documentOsLinkTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> documentSyncQueueTableRefs(
+      Expression<bool> Function($$DocumentSyncQueueTableTableFilterComposer f)
+          f) {
+    final $$DocumentSyncQueueTableTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.documentSyncQueueTable,
+            getReferencedColumn: (t) => t.documentId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$DocumentSyncQueueTableTableFilterComposer(
+                  $db: $db,
+                  $table: $db.documentSyncQueueTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+}
+
+class $$DocumentTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $DocumentTableTable> {
+  $$DocumentTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get remoteKey => $composableBuilder(
+      column: $table.remoteKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get driveFileId => $composableBuilder(
+      column: $table.driveFileId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get originalName => $composableBuilder(
+      column: $table.originalName,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get storedName => $composableBuilder(
+      column: $table.storedName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get extension => $composableBuilder(
+      column: $table.extension, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get mimeType => $composableBuilder(
+      column: $table.mimeType, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get fileSize => $composableBuilder(
+      column: $table.fileSize, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get sha256 => $composableBuilder(
+      column: $table.sha256, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get sourceType => $composableBuilder(
+      column: $table.sourceType, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get documentType => $composableBuilder(
+      column: $table.documentType,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get createdBy => $composableBuilder(
+      column: $table.createdBy, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+      column: $table.syncStatus, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+      column: $table.lastSyncedAt,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get localPath => $composableBuilder(
+      column: $table.localPath, builder: (column) => ColumnOrderings(column));
+
+  $$ClientesTableTableOrderingComposer get clienteId {
+    final $$ClientesTableTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.clienteId,
+        referencedTable: $db.clientesTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ClientesTableTableOrderingComposer(
+              $db: $db,
+              $table: $db.clientesTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$DocumentFolderTableTableOrderingComposer get folderId {
+    final $$DocumentFolderTableTableOrderingComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.folderId,
+            referencedTable: $db.documentFolderTable,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$DocumentFolderTableTableOrderingComposer(
+                  $db: $db,
+                  $table: $db.documentFolderTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$DocumentTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DocumentTableTable> {
+  $$DocumentTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get remoteKey =>
+      $composableBuilder(column: $table.remoteKey, builder: (column) => column);
+
+  GeneratedColumn<String> get driveFileId => $composableBuilder(
+      column: $table.driveFileId, builder: (column) => column);
+
+  GeneratedColumn<String> get originalName => $composableBuilder(
+      column: $table.originalName, builder: (column) => column);
+
+  GeneratedColumn<String> get storedName => $composableBuilder(
+      column: $table.storedName, builder: (column) => column);
+
+  GeneratedColumn<String> get extension =>
+      $composableBuilder(column: $table.extension, builder: (column) => column);
+
+  GeneratedColumn<String> get mimeType =>
+      $composableBuilder(column: $table.mimeType, builder: (column) => column);
+
+  GeneratedColumn<int> get fileSize =>
+      $composableBuilder(column: $table.fileSize, builder: (column) => column);
+
+  GeneratedColumn<String> get sha256 =>
+      $composableBuilder(column: $table.sha256, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceType => $composableBuilder(
+      column: $table.sourceType, builder: (column) => column);
+
+  GeneratedColumn<String> get documentType => $composableBuilder(
+      column: $table.documentType, builder: (column) => column);
+
+  GeneratedColumn<String> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+      column: $table.syncStatus, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+      column: $table.lastSyncedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get localPath =>
+      $composableBuilder(column: $table.localPath, builder: (column) => column);
+
+  $$ClientesTableTableAnnotationComposer get clienteId {
+    final $$ClientesTableTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.clienteId,
+        referencedTable: $db.clientesTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ClientesTableTableAnnotationComposer(
+              $db: $db,
+              $table: $db.clientesTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$DocumentFolderTableTableAnnotationComposer get folderId {
+    final $$DocumentFolderTableTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.folderId,
+            referencedTable: $db.documentFolderTable,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$DocumentFolderTableTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.documentFolderTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+
+  Expression<T> documentOsLinkTableRefs<T extends Object>(
+      Expression<T> Function($$DocumentOsLinkTableTableAnnotationComposer a)
+          f) {
+    final $$DocumentOsLinkTableTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.documentOsLinkTable,
+            getReferencedColumn: (t) => t.documentId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$DocumentOsLinkTableTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.documentOsLinkTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<T> documentSyncQueueTableRefs<T extends Object>(
+      Expression<T> Function($$DocumentSyncQueueTableTableAnnotationComposer a)
+          f) {
+    final $$DocumentSyncQueueTableTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.documentSyncQueueTable,
+            getReferencedColumn: (t) => t.documentId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$DocumentSyncQueueTableTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.documentSyncQueueTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+}
+
+class $$DocumentTableTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $DocumentTableTable,
+    DocumentTableData,
+    $$DocumentTableTableFilterComposer,
+    $$DocumentTableTableOrderingComposer,
+    $$DocumentTableTableAnnotationComposer,
+    $$DocumentTableTableCreateCompanionBuilder,
+    $$DocumentTableTableUpdateCompanionBuilder,
+    (DocumentTableData, $$DocumentTableTableReferences),
+    DocumentTableData,
+    PrefetchHooks Function(
+        {bool clienteId,
+        bool folderId,
+        bool documentOsLinkTableRefs,
+        bool documentSyncQueueTableRefs})> {
+  $$DocumentTableTableTableManager(_$AppDatabase db, $DocumentTableTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DocumentTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DocumentTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DocumentTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> remoteKey = const Value.absent(),
+            Value<String> clienteId = const Value.absent(),
+            Value<int?> folderId = const Value.absent(),
+            Value<String?> driveFileId = const Value.absent(),
+            Value<String> originalName = const Value.absent(),
+            Value<String> storedName = const Value.absent(),
+            Value<String?> extension = const Value.absent(),
+            Value<String> mimeType = const Value.absent(),
+            Value<int> fileSize = const Value.absent(),
+            Value<String?> sha256 = const Value.absent(),
+            Value<String> sourceType = const Value.absent(),
+            Value<String?> documentType = const Value.absent(),
+            Value<String?> createdBy = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<String> syncStatus = const Value.absent(),
+            Value<DateTime?> lastSyncedAt = const Value.absent(),
+            Value<String?> localPath = const Value.absent(),
+          }) =>
+              DocumentTableCompanion(
+            id: id,
+            remoteKey: remoteKey,
+            clienteId: clienteId,
+            folderId: folderId,
+            driveFileId: driveFileId,
+            originalName: originalName,
+            storedName: storedName,
+            extension: extension,
+            mimeType: mimeType,
+            fileSize: fileSize,
+            sha256: sha256,
+            sourceType: sourceType,
+            documentType: documentType,
+            createdBy: createdBy,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            deletedAt: deletedAt,
+            syncStatus: syncStatus,
+            lastSyncedAt: lastSyncedAt,
+            localPath: localPath,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String remoteKey,
+            required String clienteId,
+            Value<int?> folderId = const Value.absent(),
+            Value<String?> driveFileId = const Value.absent(),
+            required String originalName,
+            required String storedName,
+            Value<String?> extension = const Value.absent(),
+            required String mimeType,
+            required int fileSize,
+            Value<String?> sha256 = const Value.absent(),
+            Value<String> sourceType = const Value.absent(),
+            Value<String?> documentType = const Value.absent(),
+            Value<String?> createdBy = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<String> syncStatus = const Value.absent(),
+            Value<DateTime?> lastSyncedAt = const Value.absent(),
+            Value<String?> localPath = const Value.absent(),
+          }) =>
+              DocumentTableCompanion.insert(
+            id: id,
+            remoteKey: remoteKey,
+            clienteId: clienteId,
+            folderId: folderId,
+            driveFileId: driveFileId,
+            originalName: originalName,
+            storedName: storedName,
+            extension: extension,
+            mimeType: mimeType,
+            fileSize: fileSize,
+            sha256: sha256,
+            sourceType: sourceType,
+            documentType: documentType,
+            createdBy: createdBy,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            deletedAt: deletedAt,
+            syncStatus: syncStatus,
+            lastSyncedAt: lastSyncedAt,
+            localPath: localPath,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$DocumentTableTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {clienteId = false,
+              folderId = false,
+              documentOsLinkTableRefs = false,
+              documentSyncQueueTableRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (documentOsLinkTableRefs) db.documentOsLinkTable,
+                if (documentSyncQueueTableRefs) db.documentSyncQueueTable
+              ],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (clienteId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.clienteId,
+                    referencedTable:
+                        $$DocumentTableTableReferences._clienteIdTable(db),
+                    referencedColumn:
+                        $$DocumentTableTableReferences._clienteIdTable(db).id,
+                  ) as T;
+                }
+                if (folderId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.folderId,
+                    referencedTable:
+                        $$DocumentTableTableReferences._folderIdTable(db),
+                    referencedColumn:
+                        $$DocumentTableTableReferences._folderIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (documentOsLinkTableRefs)
+                    await $_getPrefetchedData<DocumentTableData,
+                            $DocumentTableTable, DocumentOsLinkTableData>(
+                        currentTable: table,
+                        referencedTable: $$DocumentTableTableReferences
+                            ._documentOsLinkTableRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$DocumentTableTableReferences(db, table, p0)
+                                .documentOsLinkTableRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.documentId == item.id),
+                        typedResults: items),
+                  if (documentSyncQueueTableRefs)
+                    await $_getPrefetchedData<DocumentTableData,
+                            $DocumentTableTable, DocumentSyncQueueTableData>(
+                        currentTable: table,
+                        referencedTable: $$DocumentTableTableReferences
+                            ._documentSyncQueueTableRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$DocumentTableTableReferences(db, table, p0)
+                                .documentSyncQueueTableRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.documentId == item.id),
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$DocumentTableTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $DocumentTableTable,
+    DocumentTableData,
+    $$DocumentTableTableFilterComposer,
+    $$DocumentTableTableOrderingComposer,
+    $$DocumentTableTableAnnotationComposer,
+    $$DocumentTableTableCreateCompanionBuilder,
+    $$DocumentTableTableUpdateCompanionBuilder,
+    (DocumentTableData, $$DocumentTableTableReferences),
+    DocumentTableData,
+    PrefetchHooks Function(
+        {bool clienteId,
+        bool folderId,
+        bool documentOsLinkTableRefs,
+        bool documentSyncQueueTableRefs})>;
+typedef $$DocumentOsLinkTableTableCreateCompanionBuilder
+    = DocumentOsLinkTableCompanion Function({
+  Value<int> id,
+  required int documentId,
+  required int ordemServicoId,
+  Value<DateTime> linkedAt,
+  Value<String?> linkedBy,
+  Value<String?> purpose,
+  Value<String> approvalStatus,
+  Value<String?> notes,
+});
+typedef $$DocumentOsLinkTableTableUpdateCompanionBuilder
+    = DocumentOsLinkTableCompanion Function({
+  Value<int> id,
+  Value<int> documentId,
+  Value<int> ordemServicoId,
+  Value<DateTime> linkedAt,
+  Value<String?> linkedBy,
+  Value<String?> purpose,
+  Value<String> approvalStatus,
+  Value<String?> notes,
+});
+
+final class $$DocumentOsLinkTableTableReferences extends BaseReferences<
+    _$AppDatabase, $DocumentOsLinkTableTable, DocumentOsLinkTableData> {
+  $$DocumentOsLinkTableTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $DocumentTableTable _documentIdTable(_$AppDatabase db) =>
+      db.documentTable.createAlias($_aliasNameGenerator(
+          db.documentOsLinkTable.documentId, db.documentTable.id));
+
+  $$DocumentTableTableProcessedTableManager get documentId {
+    final $_column = $_itemColumn<int>('document_id')!;
+
+    final manager = $$DocumentTableTableTableManager($_db, $_db.documentTable)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_documentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $OrdemServicoTableTable _ordemServicoIdTable(_$AppDatabase db) =>
+      db.ordemServicoTable.createAlias($_aliasNameGenerator(
+          db.documentOsLinkTable.ordemServicoId, db.ordemServicoTable.id));
+
+  $$OrdemServicoTableTableProcessedTableManager get ordemServicoId {
+    final $_column = $_itemColumn<int>('ordem_servico_id')!;
+
+    final manager =
+        $$OrdemServicoTableTableTableManager($_db, $_db.ordemServicoTable)
+            .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_ordemServicoIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$DocumentOsLinkTableTableFilterComposer
+    extends Composer<_$AppDatabase, $DocumentOsLinkTableTable> {
+  $$DocumentOsLinkTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get linkedAt => $composableBuilder(
+      column: $table.linkedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get linkedBy => $composableBuilder(
+      column: $table.linkedBy, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get purpose => $composableBuilder(
+      column: $table.purpose, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get approvalStatus => $composableBuilder(
+      column: $table.approvalStatus,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnFilters(column));
+
+  $$DocumentTableTableFilterComposer get documentId {
+    final $$DocumentTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.documentId,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableFilterComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$OrdemServicoTableTableFilterComposer get ordemServicoId {
+    final $$OrdemServicoTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.ordemServicoId,
+        referencedTable: $db.ordemServicoTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$OrdemServicoTableTableFilterComposer(
+              $db: $db,
+              $table: $db.ordemServicoTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$DocumentOsLinkTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $DocumentOsLinkTableTable> {
+  $$DocumentOsLinkTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get linkedAt => $composableBuilder(
+      column: $table.linkedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get linkedBy => $composableBuilder(
+      column: $table.linkedBy, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get purpose => $composableBuilder(
+      column: $table.purpose, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get approvalStatus => $composableBuilder(
+      column: $table.approvalStatus,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnOrderings(column));
+
+  $$DocumentTableTableOrderingComposer get documentId {
+    final $$DocumentTableTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.documentId,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableOrderingComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$OrdemServicoTableTableOrderingComposer get ordemServicoId {
+    final $$OrdemServicoTableTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.ordemServicoId,
+        referencedTable: $db.ordemServicoTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$OrdemServicoTableTableOrderingComposer(
+              $db: $db,
+              $table: $db.ordemServicoTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$DocumentOsLinkTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DocumentOsLinkTableTable> {
+  $$DocumentOsLinkTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get linkedAt =>
+      $composableBuilder(column: $table.linkedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get linkedBy =>
+      $composableBuilder(column: $table.linkedBy, builder: (column) => column);
+
+  GeneratedColumn<String> get purpose =>
+      $composableBuilder(column: $table.purpose, builder: (column) => column);
+
+  GeneratedColumn<String> get approvalStatus => $composableBuilder(
+      column: $table.approvalStatus, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  $$DocumentTableTableAnnotationComposer get documentId {
+    final $$DocumentTableTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.documentId,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableAnnotationComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$OrdemServicoTableTableAnnotationComposer get ordemServicoId {
+    final $$OrdemServicoTableTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.ordemServicoId,
+            referencedTable: $db.ordemServicoTable,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$OrdemServicoTableTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.ordemServicoTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$DocumentOsLinkTableTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $DocumentOsLinkTableTable,
+    DocumentOsLinkTableData,
+    $$DocumentOsLinkTableTableFilterComposer,
+    $$DocumentOsLinkTableTableOrderingComposer,
+    $$DocumentOsLinkTableTableAnnotationComposer,
+    $$DocumentOsLinkTableTableCreateCompanionBuilder,
+    $$DocumentOsLinkTableTableUpdateCompanionBuilder,
+    (DocumentOsLinkTableData, $$DocumentOsLinkTableTableReferences),
+    DocumentOsLinkTableData,
+    PrefetchHooks Function({bool documentId, bool ordemServicoId})> {
+  $$DocumentOsLinkTableTableTableManager(
+      _$AppDatabase db, $DocumentOsLinkTableTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DocumentOsLinkTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DocumentOsLinkTableTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DocumentOsLinkTableTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> documentId = const Value.absent(),
+            Value<int> ordemServicoId = const Value.absent(),
+            Value<DateTime> linkedAt = const Value.absent(),
+            Value<String?> linkedBy = const Value.absent(),
+            Value<String?> purpose = const Value.absent(),
+            Value<String> approvalStatus = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+          }) =>
+              DocumentOsLinkTableCompanion(
+            id: id,
+            documentId: documentId,
+            ordemServicoId: ordemServicoId,
+            linkedAt: linkedAt,
+            linkedBy: linkedBy,
+            purpose: purpose,
+            approvalStatus: approvalStatus,
+            notes: notes,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int documentId,
+            required int ordemServicoId,
+            Value<DateTime> linkedAt = const Value.absent(),
+            Value<String?> linkedBy = const Value.absent(),
+            Value<String?> purpose = const Value.absent(),
+            Value<String> approvalStatus = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+          }) =>
+              DocumentOsLinkTableCompanion.insert(
+            id: id,
+            documentId: documentId,
+            ordemServicoId: ordemServicoId,
+            linkedAt: linkedAt,
+            linkedBy: linkedBy,
+            purpose: purpose,
+            approvalStatus: approvalStatus,
+            notes: notes,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$DocumentOsLinkTableTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {documentId = false, ordemServicoId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (documentId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.documentId,
+                    referencedTable: $$DocumentOsLinkTableTableReferences
+                        ._documentIdTable(db),
+                    referencedColumn: $$DocumentOsLinkTableTableReferences
+                        ._documentIdTable(db)
+                        .id,
+                  ) as T;
+                }
+                if (ordemServicoId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.ordemServicoId,
+                    referencedTable: $$DocumentOsLinkTableTableReferences
+                        ._ordemServicoIdTable(db),
+                    referencedColumn: $$DocumentOsLinkTableTableReferences
+                        ._ordemServicoIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$DocumentOsLinkTableTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $DocumentOsLinkTableTable,
+    DocumentOsLinkTableData,
+    $$DocumentOsLinkTableTableFilterComposer,
+    $$DocumentOsLinkTableTableOrderingComposer,
+    $$DocumentOsLinkTableTableAnnotationComposer,
+    $$DocumentOsLinkTableTableCreateCompanionBuilder,
+    $$DocumentOsLinkTableTableUpdateCompanionBuilder,
+    (DocumentOsLinkTableData, $$DocumentOsLinkTableTableReferences),
+    DocumentOsLinkTableData,
+    PrefetchHooks Function({bool documentId, bool ordemServicoId})>;
+typedef $$DocumentSyncQueueTableTableCreateCompanionBuilder
+    = DocumentSyncQueueTableCompanion Function({
+  Value<int> id,
+  required int documentId,
+  required String operation,
+  Value<String> payload,
+  Value<String> status,
+  Value<int> attemptCount,
+  Value<String?> lastError,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> nextAttemptAt,
+});
+typedef $$DocumentSyncQueueTableTableUpdateCompanionBuilder
+    = DocumentSyncQueueTableCompanion Function({
+  Value<int> id,
+  Value<int> documentId,
+  Value<String> operation,
+  Value<String> payload,
+  Value<String> status,
+  Value<int> attemptCount,
+  Value<String?> lastError,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> nextAttemptAt,
+});
+
+final class $$DocumentSyncQueueTableTableReferences extends BaseReferences<
+    _$AppDatabase, $DocumentSyncQueueTableTable, DocumentSyncQueueTableData> {
+  $$DocumentSyncQueueTableTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $DocumentTableTable _documentIdTable(_$AppDatabase db) =>
+      db.documentTable.createAlias($_aliasNameGenerator(
+          db.documentSyncQueueTable.documentId, db.documentTable.id));
+
+  $$DocumentTableTableProcessedTableManager get documentId {
+    final $_column = $_itemColumn<int>('document_id')!;
+
+    final manager = $$DocumentTableTableTableManager($_db, $_db.documentTable)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_documentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$DocumentSyncQueueTableTableFilterComposer
+    extends Composer<_$AppDatabase, $DocumentSyncQueueTableTable> {
+  $$DocumentSyncQueueTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get operation => $composableBuilder(
+      column: $table.operation, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get payload => $composableBuilder(
+      column: $table.payload, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get attemptCount => $composableBuilder(
+      column: $table.attemptCount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get lastError => $composableBuilder(
+      column: $table.lastError, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get nextAttemptAt => $composableBuilder(
+      column: $table.nextAttemptAt, builder: (column) => ColumnFilters(column));
+
+  $$DocumentTableTableFilterComposer get documentId {
+    final $$DocumentTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.documentId,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableFilterComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$DocumentSyncQueueTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $DocumentSyncQueueTableTable> {
+  $$DocumentSyncQueueTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get operation => $composableBuilder(
+      column: $table.operation, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+      column: $table.payload, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get attemptCount => $composableBuilder(
+      column: $table.attemptCount,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get lastError => $composableBuilder(
+      column: $table.lastError, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get nextAttemptAt => $composableBuilder(
+      column: $table.nextAttemptAt,
+      builder: (column) => ColumnOrderings(column));
+
+  $$DocumentTableTableOrderingComposer get documentId {
+    final $$DocumentTableTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.documentId,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableOrderingComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$DocumentSyncQueueTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DocumentSyncQueueTableTable> {
+  $$DocumentSyncQueueTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get operation =>
+      $composableBuilder(column: $table.operation, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get attemptCount => $composableBuilder(
+      column: $table.attemptCount, builder: (column) => column);
+
+  GeneratedColumn<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get nextAttemptAt => $composableBuilder(
+      column: $table.nextAttemptAt, builder: (column) => column);
+
+  $$DocumentTableTableAnnotationComposer get documentId {
+    final $$DocumentTableTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.documentId,
+        referencedTable: $db.documentTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DocumentTableTableAnnotationComposer(
+              $db: $db,
+              $table: $db.documentTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$DocumentSyncQueueTableTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $DocumentSyncQueueTableTable,
+    DocumentSyncQueueTableData,
+    $$DocumentSyncQueueTableTableFilterComposer,
+    $$DocumentSyncQueueTableTableOrderingComposer,
+    $$DocumentSyncQueueTableTableAnnotationComposer,
+    $$DocumentSyncQueueTableTableCreateCompanionBuilder,
+    $$DocumentSyncQueueTableTableUpdateCompanionBuilder,
+    (DocumentSyncQueueTableData, $$DocumentSyncQueueTableTableReferences),
+    DocumentSyncQueueTableData,
+    PrefetchHooks Function({bool documentId})> {
+  $$DocumentSyncQueueTableTableTableManager(
+      _$AppDatabase db, $DocumentSyncQueueTableTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DocumentSyncQueueTableTableFilterComposer(
+                  $db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DocumentSyncQueueTableTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DocumentSyncQueueTableTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> documentId = const Value.absent(),
+            Value<String> operation = const Value.absent(),
+            Value<String> payload = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<int> attemptCount = const Value.absent(),
+            Value<String?> lastError = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> nextAttemptAt = const Value.absent(),
+          }) =>
+              DocumentSyncQueueTableCompanion(
+            id: id,
+            documentId: documentId,
+            operation: operation,
+            payload: payload,
+            status: status,
+            attemptCount: attemptCount,
+            lastError: lastError,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            nextAttemptAt: nextAttemptAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int documentId,
+            required String operation,
+            Value<String> payload = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<int> attemptCount = const Value.absent(),
+            Value<String?> lastError = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> nextAttemptAt = const Value.absent(),
+          }) =>
+              DocumentSyncQueueTableCompanion.insert(
+            id: id,
+            documentId: documentId,
+            operation: operation,
+            payload: payload,
+            status: status,
+            attemptCount: attemptCount,
+            lastError: lastError,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            nextAttemptAt: nextAttemptAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$DocumentSyncQueueTableTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({documentId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (documentId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.documentId,
+                    referencedTable: $$DocumentSyncQueueTableTableReferences
+                        ._documentIdTable(db),
+                    referencedColumn: $$DocumentSyncQueueTableTableReferences
+                        ._documentIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$DocumentSyncQueueTableTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $DocumentSyncQueueTableTable,
+        DocumentSyncQueueTableData,
+        $$DocumentSyncQueueTableTableFilterComposer,
+        $$DocumentSyncQueueTableTableOrderingComposer,
+        $$DocumentSyncQueueTableTableAnnotationComposer,
+        $$DocumentSyncQueueTableTableCreateCompanionBuilder,
+        $$DocumentSyncQueueTableTableUpdateCompanionBuilder,
+        (DocumentSyncQueueTableData, $$DocumentSyncQueueTableTableReferences),
+        DocumentSyncQueueTableData,
+        PrefetchHooks Function({bool documentId})>;
+typedef $$DocumentEventTableTableCreateCompanionBuilder
+    = DocumentEventTableCompanion Function({
+  Value<int> id,
+  required int documentId,
+  Value<int?> ordemServicoId,
+  required String eventType,
+  Value<String?> userId,
+  Value<String?> details,
+  Value<DateTime> createdAt,
+});
+typedef $$DocumentEventTableTableUpdateCompanionBuilder
+    = DocumentEventTableCompanion Function({
+  Value<int> id,
+  Value<int> documentId,
+  Value<int?> ordemServicoId,
+  Value<String> eventType,
+  Value<String?> userId,
+  Value<String?> details,
+  Value<DateTime> createdAt,
+});
+
+class $$DocumentEventTableTableFilterComposer
+    extends Composer<_$AppDatabase, $DocumentEventTableTable> {
+  $$DocumentEventTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get documentId => $composableBuilder(
+      column: $table.documentId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get ordemServicoId => $composableBuilder(
+      column: $table.ordemServicoId,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get eventType => $composableBuilder(
+      column: $table.eventType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get userId => $composableBuilder(
+      column: $table.userId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get details => $composableBuilder(
+      column: $table.details, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$DocumentEventTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $DocumentEventTableTable> {
+  $$DocumentEventTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get documentId => $composableBuilder(
+      column: $table.documentId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get ordemServicoId => $composableBuilder(
+      column: $table.ordemServicoId,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get eventType => $composableBuilder(
+      column: $table.eventType, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+      column: $table.userId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get details => $composableBuilder(
+      column: $table.details, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$DocumentEventTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DocumentEventTableTable> {
+  $$DocumentEventTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get documentId => $composableBuilder(
+      column: $table.documentId, builder: (column) => column);
+
+  GeneratedColumn<int> get ordemServicoId => $composableBuilder(
+      column: $table.ordemServicoId, builder: (column) => column);
+
+  GeneratedColumn<String> get eventType =>
+      $composableBuilder(column: $table.eventType, builder: (column) => column);
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$DocumentEventTableTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $DocumentEventTableTable,
+    DocumentEventTableData,
+    $$DocumentEventTableTableFilterComposer,
+    $$DocumentEventTableTableOrderingComposer,
+    $$DocumentEventTableTableAnnotationComposer,
+    $$DocumentEventTableTableCreateCompanionBuilder,
+    $$DocumentEventTableTableUpdateCompanionBuilder,
+    (
+      DocumentEventTableData,
+      BaseReferences<_$AppDatabase, $DocumentEventTableTable,
+          DocumentEventTableData>
+    ),
+    DocumentEventTableData,
+    PrefetchHooks Function()> {
+  $$DocumentEventTableTableTableManager(
+      _$AppDatabase db, $DocumentEventTableTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DocumentEventTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DocumentEventTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DocumentEventTableTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> documentId = const Value.absent(),
+            Value<int?> ordemServicoId = const Value.absent(),
+            Value<String> eventType = const Value.absent(),
+            Value<String?> userId = const Value.absent(),
+            Value<String?> details = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+          }) =>
+              DocumentEventTableCompanion(
+            id: id,
+            documentId: documentId,
+            ordemServicoId: ordemServicoId,
+            eventType: eventType,
+            userId: userId,
+            details: details,
+            createdAt: createdAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int documentId,
+            Value<int?> ordemServicoId = const Value.absent(),
+            required String eventType,
+            Value<String?> userId = const Value.absent(),
+            Value<String?> details = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+          }) =>
+              DocumentEventTableCompanion.insert(
+            id: id,
+            documentId: documentId,
+            ordemServicoId: ordemServicoId,
+            eventType: eventType,
+            userId: userId,
+            details: details,
+            createdAt: createdAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$DocumentEventTableTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $DocumentEventTableTable,
+    DocumentEventTableData,
+    $$DocumentEventTableTableFilterComposer,
+    $$DocumentEventTableTableOrderingComposer,
+    $$DocumentEventTableTableAnnotationComposer,
+    $$DocumentEventTableTableCreateCompanionBuilder,
+    $$DocumentEventTableTableUpdateCompanionBuilder,
+    (
+      DocumentEventTableData,
+      BaseReferences<_$AppDatabase, $DocumentEventTableTable,
+          DocumentEventTableData>
+    ),
+    DocumentEventTableData,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8845,4 +13933,15 @@ class $AppDatabaseManager {
       $$DespesaTableTableTableManager(_db, _db.despesaTable);
   $$FormaPagamentoTableTableTableManager get formaPagamentoTable =>
       $$FormaPagamentoTableTableTableManager(_db, _db.formaPagamentoTable);
+  $$DocumentFolderTableTableTableManager get documentFolderTable =>
+      $$DocumentFolderTableTableTableManager(_db, _db.documentFolderTable);
+  $$DocumentTableTableTableManager get documentTable =>
+      $$DocumentTableTableTableManager(_db, _db.documentTable);
+  $$DocumentOsLinkTableTableTableManager get documentOsLinkTable =>
+      $$DocumentOsLinkTableTableTableManager(_db, _db.documentOsLinkTable);
+  $$DocumentSyncQueueTableTableTableManager get documentSyncQueueTable =>
+      $$DocumentSyncQueueTableTableTableManager(
+          _db, _db.documentSyncQueueTable);
+  $$DocumentEventTableTableTableManager get documentEventTable =>
+      $$DocumentEventTableTableTableManager(_db, _db.documentEventTable);
 }

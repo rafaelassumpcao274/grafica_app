@@ -124,10 +124,10 @@ class OrdemServicoViewModel extends ChangeNotifier {
       material: materialController.text,
       corFrente: corFrenteController.text,
       corVerso: corVersoController.text,
-      quantidadeFolha: quantidadeFolhaController.number!,
+      quantidadeFolha: quantidadeFolhaController.number ?? 0,
       possuiNumeracao: possuiNumeracao,
-      numeracaoInicial: numeracaoInicialController.number!,
-      numeracaoFinal: numeracaoFinalController.number!,
+      numeracaoInicial: numeracaoInicialController.number ?? 0,
+      numeracaoFinal: numeracaoFinalController.number ?? 0,
       observacao: observacaoController.text,
       valorCusto: totalCusto,
       valorTotal: double.tryParse(valorTotalController.text) ?? 0.0,
@@ -140,14 +140,15 @@ class OrdemServicoViewModel extends ChangeNotifier {
     );
   }
 
-  Future<void> saveOrdem(){
+  /// Salva a OS nova e devolve o ID gerado.
+  Future<int> saveOrdem() {
 
     OrdemServico os = buildOrdem(ordemId: null);
 
     return ordemNotifier.add(os);
   }
 
-  Future<void> updateOrdem(int ordemId){
+  Future<void> updateOrdem(int ordemId) {
 
     OrdemServico os = buildOrdem(ordemId: ordemId);
 

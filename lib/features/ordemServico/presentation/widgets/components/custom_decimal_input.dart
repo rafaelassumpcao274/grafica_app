@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:unilith_app/features/ordemServico/domain/vos/currency.dart';
 
 import '../../core/formatter/currency_input_formatter.dart';
+import '../../core/formatter/number_input_formatters.dart';
 import '../../core/theme.dart';
 
 class CustomDecimalInput extends StatefulWidget {
@@ -50,9 +51,15 @@ class _CustomDecimalInputState extends State<CustomDecimalInput> {
         controller: widget.controller,
         enabled: widget.enabled,
         keyboardType: TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))
-        ],
+        inputFormatters: const [DecimalInputFormatter()],
+        onTap: () {
+          // Valor zerado: seleciona tudo para o primeiro dígito substituí-lo.
+          final controller = widget.controller;
+          if (isZeroText(controller.text)) {
+            controller.selection = TextSelection(
+                baseOffset: 0, extentOffset: controller.text.length);
+          }
+        },
         style: widget.enabled ? TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w500,

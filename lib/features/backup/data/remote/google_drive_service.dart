@@ -24,14 +24,15 @@ const String _kAppPropApplicationVersion = 'applicationVersion';
 /// válido (renovando silenciosamente se necessário) antes de enviar.
 class _GoogleAuthorizedClient extends http.BaseClient {
   final GoogleSignInAccount account;
+  final List<String> scopes;
   final http.Client _inner = http.Client();
 
-  _GoogleAuthorizedClient(this.account);
+  _GoogleAuthorizedClient(this.account, this.scopes);
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     final headers = await account.authorizationClient.authorizationHeaders(
-      [kDriveAppDataScope],
+      scopes,
       promptIfNecessary: true,
     );
     if (headers != null) {
@@ -115,9 +116,48 @@ class GoogleDriveService {
     return account;
   }
 
-  drive.DriveApi _driveApi() {
-    return drive.DriveApi(_GoogleAuthorizedClient(_requireAccount()));
+  drive.DriveApi _driveApi() => driveApiFor([kDriveAppDataScope]);
+
+  /// `DriveApi` autenticada com a conta atual para os [scopes] indicados.
+  /// Permite que outros módulos (ex.: documentos, com `drive.file`)
+  /// reutilizem a mesma sessão Google do backup sem duplicar o login.
+  drive.DriveApi driveApiFor(List<String> scopes) {
+    return drive.DriveApi(_GoogleAuthorizedClient(_requireAccount(), scopes));
   }
+
+  /// Garante uma sessão Google ativa e o [scope] autorizado. Se já houver
+  /// sessão (a do backup), reaproveita; senão abre o login. Autorizar um
+  /// escopo novo pode abrir a tela de consentimento, então só deve ser
+  /// chamado a partir de uma ação do usuário quando [interactive] for true.
+  /// Com [interactive] false nunca abre UI: lança
+  /// [BackupNotAuthenticatedException] se faltar sessão ou autorização.
+  Future<void> ensureAuthorized(String scope, {required bool interactive}) async {
+    if (!isAuthenticated) {
+      final restored = await restoreSession();
+      if (!restored) {
+        if (!interactive) throw const BackupNotAuthenticatedException();
+        await signIn();
+      }
+    }
+
+    final account = _requireAccount();
+    try {
+      final silent =
+          await account.authorizationClient.authorizationForScopes([scope]);
+      if (silent != null) return;
+      if (!interactive) throw const BackupNotAuthenticatedException();
+      await account.authorizationClient.authorizeScopes([scope]);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        throw BackupAuthCancelledException(e);
+      }
+      throw BackupAuthInvalidException(e);
+    }
+  }
+
+  /// Converte erros de rede/API nas exceções de domínio (uso por outros
+  /// módulos que falam com o Drive através desta mesma sessão).
+  BackupException mapDriveError(Object e) => _mapError(e);
 
   BackupException _mapError(Object e) {
     if (e is BackupException) return e;

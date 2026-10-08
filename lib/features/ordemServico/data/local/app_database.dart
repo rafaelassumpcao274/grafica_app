@@ -10,6 +10,11 @@ import 'package:unilith_app/features/ordemServico/data/local/seed/papel_seed.dar
 import 'package:unilith_app/features/ordemServico/data/local/seed/viacores_seed.dart';
 import 'package:unilith_app/features/ordemServico/data/local/tables/fornecedor_ordem_servico.dart';
 import 'package:unilith_app/features/ordemServico/data/local/tables/vias_ordem_servico.dart';
+import 'package:unilith_app/features/documentos/data/local/tables/document_event_table.dart';
+import 'package:unilith_app/features/documentos/data/local/tables/document_folder_table.dart';
+import 'package:unilith_app/features/documentos/data/local/tables/document_os_link_table.dart';
+import 'package:unilith_app/features/documentos/data/local/tables/document_sync_queue_table.dart';
+import 'package:unilith_app/features/documentos/data/local/tables/document_table.dart';
 import 'package:uuid/uuid.dart';
 import '../../domain/entities/enums/TipoServico.dart';
 import 'config/sqlite_date_time_converter.dart';
@@ -66,7 +71,13 @@ LazyDatabase _openConnection() {
   ParcelaTable,
   RecebimentoTable,
   DespesaTable,
-  FormaPagamentoTable
+  FormaPagamentoTable,
+  // Documentos (Google Drive)
+  DocumentFolderTable,
+  DocumentTable,
+  DocumentOsLinkTable,
+  DocumentSyncQueueTable,
+  DocumentEventTable
 ])
 class AppDatabase extends _$AppDatabase {
   // ignore: use_super_parameters
@@ -104,11 +115,11 @@ class AppDatabase extends _$AppDatabase {
     }
   }
 
-  static const int currentSchemaVersion = 5;
+  static const int currentSchemaVersion = 6;
 
   @override
   int get schemaVersion =>
-      currentSchemaVersion; // v5: adiciona índices de performance nas colunas de FK
+      currentSchemaVersion; // v6: módulo de documentos (Google Drive)
 
   /// Índices nas colunas de FK usadas nos JOINs/WHEREs de
   /// ordemservico_repository_impl.dart e finance_dao.dart. SQLite não
@@ -132,11 +143,28 @@ class AppDatabase extends _$AppDatabase {
     }
   }
 
+  /// Índices das tabelas de documentos. Ficam separados de
+  /// [_createPerformanceIndexes] porque esse método roda em migrações
+  /// antigas (`from < 5`), quando as tabelas de documentos ainda não existem.
+  Future<void> _createDocumentIndexes() async {
+    const statements = [
+      'CREATE INDEX IF NOT EXISTS idx_document_cliente_id ON document_table(cliente_id);',
+      'CREATE INDEX IF NOT EXISTS idx_document_os_link_document_id ON document_os_link_table(document_id);',
+      'CREATE INDEX IF NOT EXISTS idx_document_os_link_ordem_id ON document_os_link_table(ordem_servico_id);',
+      'CREATE INDEX IF NOT EXISTS idx_document_sync_queue_status ON document_sync_queue_table(status);',
+      'CREATE INDEX IF NOT EXISTS idx_document_event_document_id ON document_event_table(document_id);',
+    ];
+    for (final stmt in statements) {
+      await customStatement(stmt);
+    }
+  }
+
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
       await m.createAll(); // cria todas as tabelas automaticamente
       await _createPerformanceIndexes();
+      await _createDocumentIndexes();
 
       // Insere seeds apenas na criação
       await insertSeedData(this);
@@ -188,6 +216,17 @@ class AppDatabase extends _$AppDatabase {
 
       if (from < 5) {
         await _createPerformanceIndexes();
+      }
+
+      if (from < 6) {
+        // `createTable` usa a definição atual das tabelas, que já é a final;
+        // nenhum `addColumn` posterior para estas tabelas neste método.
+        await m.createTable(documentFolderTable);
+        await m.createTable(documentTable);
+        await m.createTable(documentOsLinkTable);
+        await m.createTable(documentSyncQueueTable);
+        await m.createTable(documentEventTable);
+        await _createDocumentIndexes();
       }
     },
   );

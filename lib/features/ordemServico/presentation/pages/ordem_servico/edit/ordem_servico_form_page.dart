@@ -5,6 +5,7 @@ import 'package:unilith_app/features/ordemServico/presentation/widgets/component
 import 'package:unilith_app/features/ordemServico/presentation/widgets/components/custom_obsevarcao_input.dart';
 import 'package:unilith_app/features/ordemServico/presentation/widgets/papel/papel_bottom_sheet.dart';
 
+import '../../../../../documentos/presentation/widgets/documents_step_sheet.dart';
 import '../../../../domain/entities/via_cores_ordem_servico.dart';
 import '../../../core/theme.dart';
 import '../../../widgets/cliente/cliente_autocomplete.dart';
@@ -253,11 +254,26 @@ class _OrdemServicoFormPageState extends ConsumerState<OrdemServicoForm> {
   }
 
   void _saveOrUpdate(OrdemServicoViewModel viewModel) async {
+    final cliente = viewModel.selectedCliente;
+    final int ordemId;
     if (widget.ordemId != null) {
       await viewModel.updateOrdem(widget.ordemId!);
+      ordemId = widget.ordemId!;
     } else {
-      await viewModel.saveOrdem();
+      ordemId = await viewModel.saveOrdem();
     }
+
+    // Etapa depois de salvar: com a OS já gravada, oferece anexar arquivos.
+    // Os envios ao Drive só acontecem a partir daqui.
+    if (mounted && cliente != null) {
+      await showDocumentsStepSheet(
+        context,
+        ordemId: ordemId,
+        clienteId: cliente.id,
+        clienteNome: cliente.nomeEmpresa,
+      );
+    }
+
     if (mounted) Navigator.pop(context);
   }
 }

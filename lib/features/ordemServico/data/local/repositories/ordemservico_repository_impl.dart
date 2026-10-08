@@ -141,8 +141,8 @@ class OrdemServicoRepositoryImpl implements OrdemServicoRepository {
 
 
   @override
-  Future<void> add(OrdemServico ordemServico) async {
-    await db.transaction(() async {
+  Future<int> add(OrdemServico ordemServico) async {
+    return db.transaction(() async {
       // 1️⃣ Insere a ordem de serviço e pega o ID
       final ordemId = await db.into(db.ordemServicoTable).insert(
         OrdemServicoMapper.toCompanion(ordemServico),
@@ -171,6 +171,7 @@ class OrdemServicoRepositoryImpl implements OrdemServicoRepository {
           );
         }
       }
+      return ordemId;
     });
   }
 
@@ -244,7 +245,14 @@ class OrdemServicoRepositoryImpl implements OrdemServicoRepository {
 
   @override
   Future<void> delete(int id) async {
-    await (db.delete(db.ordemServicoTable)..where((tbl) => tbl.id.equals(id)))
-        .go();
+    await db.transaction(() async {
+      // Remove só os vínculos de documentos; os documentos e os arquivos no
+      // Drive continuam existindo.
+      await (db.delete(db.documentOsLinkTable)
+            ..where((l) => l.ordemServicoId.equals(id)))
+          .go();
+      await (db.delete(db.ordemServicoTable)..where((tbl) => tbl.id.equals(id)))
+          .go();
+    });
   }
 }

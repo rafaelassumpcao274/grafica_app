@@ -83,7 +83,15 @@ class _ClienteBootomSheetAutocompleteState
 
     if (widget.initialValue != oldWidget.initialValue) {
       _selectedCliente = widget.initialValue;
-      _controller.text = widget.initialValue?.nomeEmpresa ?? '';
+      final nome = widget.initialValue?.nomeEmpresa ?? '';
+      // Mexer no controller durante o build notifica o TextFormField (e o
+      // Form pai) no meio da construção da árvore; por isso só quando o
+      // texto realmente muda e depois do frame.
+      if (_controller.text != nome) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _controller.text != nome) _controller.text = nome;
+        });
+      }
     }
   }
 

@@ -38,9 +38,10 @@ class OrdemServicoNotifier extends AsyncNotifier<List<OrdemServico>> {
     }
   }
 
-  Future<void> add(OrdemServico ordemservico) async {
-    await repository.add(ordemservico);
+  Future<int> add(OrdemServico ordemservico) async {
+    final id = await repository.add(ordemservico);
     await loadOrdemServicos();
+    return id;
   }
 
   Future<void> updateOS( OrdemServico ordemservico) async {
