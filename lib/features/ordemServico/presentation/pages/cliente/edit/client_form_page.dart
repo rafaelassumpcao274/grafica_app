@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:unilith_app/features/ordemServico/presentation/widgets/components/custom_btn.dart';
 import 'package:unilith_app/features/ordemServico/presentation/widgets/components/custom_header_with_btn_back.dart';
 
+import '../../../../../documentos/presentation/pages/client_documents_page.dart';
 import '../../../../domain/entities/clientes.dart';
 import '../../../../domain/vos/documento.dart';
 import '../../../core/theme.dart';
@@ -45,46 +46,58 @@ class _ClientFormState extends ConsumerState<ClientForm> {
         Column(
           children: [
             CustomHeaderWithBtnBack(text: clienteId != null ? 'Editar Cliente' : 'Cadastrar Cliente'),
-            Expanded(child:
-                SingleChildScrollView(
-                  padding: EdgeInsets.all(24),
-                  child: Form(
-                  key: _formKey,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CustomTextInput(
-                          controller: viewModel.nameController,
-                          hintText: 'Nome da Empresa',
-                          icon: Icons.domain,
-                        ),
-                        const SizedBox(height: 16),
-                        CustomTextInput(
-                          controller: viewModel.emailController,
-                          hintText: 'E-mail',
-                          icon: Icons.alternate_email,
-                        ),
-                        const SizedBox(height: 16),
-                        CpfCnpjFormField(
-                          controller: viewModel.cpfController,
-                          validator: (value) =>
-                              Documento(value ?? '').validator(),
-                        ),
-                        const SizedBox(height: 16),
-
-                        CustomBtn( text: 'Salvar Cliente',
-                            onTap: () async {
-                              if (!_formKey.currentState!.validate()) return;
-                              await viewModel.saveCliente(clienteId);
-                              if (context.mounted) Navigator.pop(context);
-                            }),
-                      ],
+            Expanded(
+              // Uma única rolagem (antes havia um SingleChildScrollView dentro
+              // de outro, o que criava uma camada de viewport à toa).
+              child: Form(
+                key: _formKey,
+                child: ListView(
+                  padding: const EdgeInsets.all(24),
+                  children: [
+                    CustomTextInput(
+                      controller: viewModel.nameController,
+                      hintText: 'Nome da Empresa',
+                      icon: Icons.domain,
                     ),
-                  ),
-                ),)
-            )
-
+                    const SizedBox(height: 16),
+                    CustomTextInput(
+                      controller: viewModel.emailController,
+                      hintText: 'E-mail',
+                      icon: Icons.alternate_email,
+                    ),
+                    const SizedBox(height: 16),
+                    CpfCnpjFormField(
+                      controller: viewModel.cpfController,
+                      validator: (value) => Documento(value ?? '').validator(),
+                    ),
+                    const SizedBox(height: 16),
+                    if (clienteId != null) ...[
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ClientDocumentsPage(
+                              clienteId: clienteId!,
+                              clienteNome: viewModel.nameController.text,
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(Icons.folder_open),
+                        label: const Text('Arquivos do cliente'),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    CustomBtn(
+                        text: 'Salvar Cliente',
+                        onTap: () async {
+                          if (!_formKey.currentState!.validate()) return;
+                          await viewModel.saveCliente(clienteId);
+                          if (context.mounted) Navigator.pop(context);
+                        }),
+                  ],
+                ),
+              ),
+            ),
           ],
         )
     )

@@ -89,6 +89,19 @@ abstract class DocumentRepository {
 
   Future<void> updateStoredName(int documentId, String storedName);
 
+  // ---------- Exclusão ----------
+
+  /// Quantas OS usam o documento.
+  Future<int> linkCount(int documentId);
+
+  /// Exclui o documento. Se ainda não foi enviado, remove na hora (e devolve
+  /// o caminho da cópia local para apagar); se já está no Drive, marca como
+  /// "exclusão pendente" e enfileira o envio para a lixeira.
+  Future<String?> requestDelete(int documentId);
+
+  /// Conclui a exclusão remota.
+  Future<void> markDeleted({required int queueId, required int documentId});
+
   Future<void> logEvent({
     required int documentId,
     required String eventType,

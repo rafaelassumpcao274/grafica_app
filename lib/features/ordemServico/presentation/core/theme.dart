@@ -50,3 +50,69 @@ ThemeData get lightTheme => ThemeData(
 );
 
 ThemeData get darkTheme => lightTheme;
+
+
+/// Intensidade das sombras do app.
+enum ShadowMode {
+  /// Sombras originais do layout.
+  full,
+
+  /// Meio-termo: mantém a profundidade, mas com blur pequeno (o custo de
+  /// desenho cresce com o raio do blur).
+  light,
+
+  /// Sem sombras (só bordas e cores).
+  none,
+}
+
+/// Ponto único das sombras do app. Sombras com blur são caras de desenhar
+/// (raster) em GPU fraca. O padrão é `light` (meio-termo validado em aparelho
+/// fraco); para comparar, use `--dart-define=SHADOWS=full|light|none`
+/// (`--dart-define=NO_SHADOWS=true` equivale a `none`).
+class AppShadows {
+  AppShadows._();
+
+  static const String _flag = String.fromEnvironment('SHADOWS');
+  static const bool _legacyOff = bool.fromEnvironment('NO_SHADOWS');
+
+  static const ShadowMode mode = (_legacyOff || _flag == 'none')
+      ? ShadowMode.none
+      : (_flag == 'full' ? ShadowMode.full : ShadowMode.light);
+
+  static const bool enabled = mode != ShadowMode.none;
+
+  /// Versão leve de uma sombra: blur curto, deslocamento menor e um pouco
+  /// mais de opacidade para a borda da sombra continuar perceptível.
+  @visibleForTesting
+  static BoxShadow lighten(BoxShadow s) {
+    return BoxShadow(
+      color: s.color.withValues(alpha: (s.color.a * 1.6).clamp(0.0, 1.0)),
+      blurRadius: (s.blurRadius * 0.3).clamp(2.0, 5.0),
+      offset: s.offset * 0.4,
+    );
+  }
+
+  /// Lista de sombras de um `BoxDecoration` conforme o modo.
+  static List<BoxShadow> of(List<BoxShadow> shadows) {
+    switch (mode) {
+      case ShadowMode.full:
+        return shadows;
+      case ShadowMode.light:
+        return shadows.map(lighten).toList(growable: false);
+      case ShadowMode.none:
+        return const <BoxShadow>[];
+    }
+  }
+
+  /// Elevação de `Card`/`Material` conforme o modo.
+  static double elevation(double value) {
+    switch (mode) {
+      case ShadowMode.full:
+        return value;
+      case ShadowMode.light:
+        return value > 1 ? 1 : value;
+      case ShadowMode.none:
+        return 0;
+    }
+  }
+}

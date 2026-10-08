@@ -53,13 +53,13 @@ class _ViaCoresListState extends ConsumerState<ViaCoresList> {
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: [
+                boxShadow: AppShadows.of([
                   BoxShadow(
                     color: AppColors.primaryBlue.withValues(alpha: 0.06),
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   ),
-                ],
+                ]),
               ),
               child: ViaCoresCard(viaCores: viacores,
               onEdit: () {

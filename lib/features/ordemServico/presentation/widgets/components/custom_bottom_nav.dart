@@ -16,13 +16,13 @@ class CustomBottomNav extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.primaryDark,
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 24,
             offset: const Offset(0, -4),
           ),
-        ],
+        ]),
       ),
       child: SafeArea(
         child: Container(

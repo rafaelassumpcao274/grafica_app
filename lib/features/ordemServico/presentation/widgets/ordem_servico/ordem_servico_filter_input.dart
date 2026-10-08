@@ -24,13 +24,13 @@ class _OrdemServicoFilterInputState extends State<OrdemServicoFilterInput> {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(20),
-            boxShadow: [
+            boxShadow: AppShadows.of([
               BoxShadow(
                 color: AppColors.primaryBlue.withValues(alpha: 0.06),
                 blurRadius: 20,
                 offset: Offset(0, 4),
               ),
-            ],
+            ]),
           ),
           child: TextField(
             onChanged: (value) {

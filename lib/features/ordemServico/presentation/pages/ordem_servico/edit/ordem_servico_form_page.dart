@@ -67,12 +67,14 @@ class _OrdemServicoFormPageState extends ConsumerState<OrdemServicoForm> {
                     ? 'Nova Ordem de Serviço'
                     : 'Editar Ordem de Serviço'),
             Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.all(24),
-                child: Form(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+              // ListView em vez de SingleChildScrollView + Column: só cria os
+              // widgets das seções que aparecem na tela (o restante é montado
+              // ao rolar). Em aparelhos fracos isso corta o custo de abrir o
+              // formulário, que antes montava todos os campos de uma vez.
+              child: Form(
+                child: ListView(
+                  padding: EdgeInsets.all(24),
+                  children: [
                       _buildSectionTitle('Informações do Cliente'),
                       ClienteBootomSheetAutocomplete(
                         initialValue: viewModel.selectedCliente,
@@ -178,8 +180,7 @@ class _OrdemServicoFormPageState extends ConsumerState<OrdemServicoForm> {
                       CustomBtn(
                           text: 'Salvar Ordem de Serviço',
                           onTap: () => _saveOrUpdate(viewModel))
-                    ],
-                  ),
+                  ],
                 ),
               ),
             )
@@ -194,13 +195,13 @@ class _OrdemServicoFormPageState extends ConsumerState<OrdemServicoForm> {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.mediumGray.withValues(alpha: 0.3)),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.primaryBlue.withValues(alpha: 0.04),
             blurRadius: 12,
             offset: Offset(0, 4),
           ),
-        ],
+        ]),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

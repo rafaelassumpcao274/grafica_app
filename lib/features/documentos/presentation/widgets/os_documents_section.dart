@@ -11,6 +11,7 @@ import '../../domain/entities/client_document.dart';
 import '../../domain/entities/document_enums.dart';
 import '../../domain/provider/documentos_providers.dart';
 import '../../../backup/domain/backup_exception.dart';
+import 'document_actions.dart';
 import 'document_dialogs.dart';
 import 'document_picker_sheet.dart';
 import 'document_tile.dart';
@@ -201,13 +202,13 @@ class _OsDocumentsSectionState extends ConsumerState<OsDocumentsSection> {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.mediumGray.withValues(alpha: 0.3)),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.primaryBlue.withValues(alpha: 0.04),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
-        ],
+        ]),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,6 +260,7 @@ class _OsDocumentsSectionState extends ConsumerState<OsDocumentsSection> {
                 const Divider(height: 1),
                 DocumentTile(
                   document: doc,
+                  onTap: () => openDocument(context, doc),
                   onRetry: () => _retry(doc),
                   trailing: IconButton(
                     tooltip: 'Remover da OS (o arquivo continua no Drive)',

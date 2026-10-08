@@ -8,6 +8,7 @@ import '../../../domain/entities/fornecedor.dart';
 import '../../providers/fornecedor_provider.dart';
 import '../components/custom_text_input.dart';
 import '../components/generics_selector_bottom_sheet.dart';
+import 'package:unilith_app/features/ordemServico/presentation/core/theme.dart';
 
 class FornecedorCustoBottomSheet extends ConsumerStatefulWidget {
   final bool enabled;
@@ -98,7 +99,7 @@ class _FornecedorCustoBottomSheetState
                     return Card(
                       color: Colors.white,
                       margin: const EdgeInsets.symmetric(vertical: 4),
-                      elevation: 2,
+                      elevation: AppShadows.elevation(2),
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Row(

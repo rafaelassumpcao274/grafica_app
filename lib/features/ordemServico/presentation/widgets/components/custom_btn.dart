@@ -36,13 +36,13 @@ class CustomBtn extends StatelessWidget {
           end: Alignment.centerRight,
         ),
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.primaryBlue.withValues(alpha: 0.3),
             blurRadius: 16,
             offset: Offset(0, 8),
           ),
-        ],
+        ]),
       ) : null,
       child: Material(
         color: Colors.transparent,

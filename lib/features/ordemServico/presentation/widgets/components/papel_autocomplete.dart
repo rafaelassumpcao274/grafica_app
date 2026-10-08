@@ -55,13 +55,13 @@ class _PapelAutocompleteState extends ConsumerState<PapelAutocomplete> {
             color: AppColors.white,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.mediumGray.withValues(alpha: 0.3)),
-            boxShadow: [
+            boxShadow: AppShadows.of([
               BoxShadow(
                 color: AppColors.primaryBlue.withValues(alpha: 0.04),
                 blurRadius: 12,
                 offset: Offset(0, 4),
               ),
-            ],
+            ]),
           ),
           child:
 
@@ -101,7 +101,7 @@ class _PapelAutocompleteState extends ConsumerState<PapelAutocomplete> {
                       return const SizedBox.shrink();
                     }
                     return Material(
-                      elevation: 4,
+                      elevation: AppShadows.elevation(4),
                       child: SizedBox(
                         height: 200,
                         child: ListView.builder(

@@ -27,13 +27,13 @@ class CpfCnpjFormField extends StatelessWidget{
             color: AppColors.white,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.mediumGray.withValues(alpha: 0.3)),
-            boxShadow: [
+            boxShadow: AppShadows.of([
               BoxShadow(
                 color: AppColors.primaryBlue.withValues(alpha: 0.04),
                 blurRadius: 12,
                 offset: Offset(0, 4),
               ),
-            ],
+            ]),
           ),
           child:
           TextFormField(

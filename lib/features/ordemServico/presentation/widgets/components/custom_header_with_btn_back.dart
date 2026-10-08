@@ -22,13 +22,13 @@ class CustomHeaderWithBtnBack extends StatelessWidget {
       padding: EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: AppColors.white,
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.primaryBlue.withValues(alpha: 0.06),
             blurRadius: 12,
             offset: Offset(0, 4),
           ),
-        ],
+        ]),
       ),
       child: Row(
         children: [

@@ -44,13 +44,13 @@ class CustomTextInput extends StatelessWidget {
         border: Border.all(
           color: AppColors.mediumGray.withValues(alpha: 0.3),
         ),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.primaryBlue.withValues(alpha: 0.04),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
-        ],
+        ]),
       ),
       child: TextFormField(
         controller: controller,

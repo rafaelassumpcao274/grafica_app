@@ -234,6 +234,25 @@ class DocumentDriveService {
     }
   }
 
+  /// Envia o arquivo para a lixeira do Drive (recuperável por 30 dias).
+  /// Arquivo já inexistente ou já na lixeira conta como sucesso.
+  Future<void> trashFile(String fileId) async {
+    try {
+      await _api.files.update(
+        drive.File()..trashed = true,
+        fileId,
+        $fields: 'id',
+      );
+    } catch (e) {
+      if (e is drive.DetailedApiRequestError && e.status == 404) return;
+      throw _mapError(e);
+    }
+  }
+
+  /// Endereço para abrir o arquivo no navegador/app do Drive.
+  static Uri viewUri(String fileId) =>
+      Uri.parse('https://drive.google.com/file/d/$fileId/view');
+
   // ---------------------------------------------------------------------------
   // Quota
   // ---------------------------------------------------------------------------

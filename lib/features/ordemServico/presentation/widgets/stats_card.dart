@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:unilith_app/features/ordemServico/presentation/core/theme.dart';
 
 
 class StatsCard extends StatelessWidget {
@@ -21,13 +22,13 @@ class StatsCard extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: gradient,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 16,
             offset: Offset(0, 6),
           ),
-        ],
+        ]),
       ),
       child: Padding(
         padding: EdgeInsets.all(20),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:unilith_app/features/ordemServico/presentation/core/theme.dart';
 
 class OrdemServicoSkeletonList extends StatelessWidget {
   const OrdemServicoSkeletonList({super.key});
@@ -20,7 +21,7 @@ class OrdemServicoSkeletonList extends StatelessWidget {
             enabled: true,                              // shimmer ativo
             direction: ShimmerDirection.fromLTRB(),     // movimento de luz da esquerda para direita
             child: Card(
-              elevation: 2,
+              elevation: AppShadows.elevation(2),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),

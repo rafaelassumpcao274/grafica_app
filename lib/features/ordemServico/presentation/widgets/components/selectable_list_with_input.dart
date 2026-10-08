@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:unilith_app/features/ordemServico/domain/vos/currency.dart';
 
 import '../../core/formatter/currency_input_formatter.dart';
+import 'package:unilith_app/features/ordemServico/presentation/core/theme.dart';
 
 class SelectableListWithInput<T> extends StatefulWidget {
   final String title;
@@ -132,7 +133,7 @@ class _SelectableListWithInputState<T> extends State<SelectableListWithInput<T>>
           children: _selectedItems.map((selectedItem) {
             return Card(
               margin: const EdgeInsets.symmetric(vertical: 4),
-              elevation: 2,
+              elevation: AppShadows.elevation(2),
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Row(

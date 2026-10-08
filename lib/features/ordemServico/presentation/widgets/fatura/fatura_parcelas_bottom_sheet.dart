@@ -72,7 +72,7 @@ class FaturaParcelasBottomSheet extends ConsumerWidget {
                       return Card(
                         color: AppColors.white,
                         margin: const EdgeInsets.only(bottom: 8),
-                        elevation: 2,
+                        elevation: AppShadows.elevation(2),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12)),
                         child: ListTile(
@@ -392,13 +392,13 @@ class _RegistrarRecebimentoSheetState
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.mediumGray.withValues(alpha: 0.3)),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.primaryBlue.withValues(alpha: 0.04),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
-        ],
+        ]),
       ),
       child: DropdownButtonFormField<String>(
         initialValue: _formaPagamento,

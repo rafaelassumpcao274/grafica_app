@@ -87,13 +87,13 @@ class _ViaCoresFormState extends ConsumerState<ViaCoresForm> {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.accentPurple.withValues(alpha: 0.4),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
-        ],
+        ]),
       ),
       child: Material(
         color: Colors.transparent,

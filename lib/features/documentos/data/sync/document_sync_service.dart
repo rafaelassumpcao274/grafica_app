@@ -172,7 +172,14 @@ class DocumentSyncService {
     required void Function() onOffline,
   }) async {
     final doc = await _repository.getById(entry.documentId);
-    if (doc == null || doc.syncStatus == DocumentSyncStatus.deleted) {
+    if (doc == null) return _Outcome.done;
+    if (entry.operation == 'DELETE') {
+      return _processDelete(entry, doc);
+    }
+    if (doc.syncStatus == DocumentSyncStatus.deleted ||
+        doc.syncStatus == DocumentSyncStatus.pendingDelete) {
+      // Excluído antes de terminar o envio: nada a enviar.
+      await _repository.markDeleted(queueId: entry.id, documentId: doc.id);
       return _Outcome.done;
     }
     if (doc.syncStatus == DocumentSyncStatus.synced &&
@@ -294,6 +301,31 @@ class DocumentSyncService {
       await _transientFailure(entry, doc, message);
       onFailed(message);
       return _Outcome.done;
+    }
+  }
+
+  /// Envia o arquivo excluído para a lixeira do Drive.
+  Future<_Outcome> _processDelete(
+    DocumentQueueEntry entry,
+    ClientDocument doc,
+  ) async {
+    final fileId = doc.driveFileId;
+    try {
+      if (fileId != null) await _drive.trashFile(fileId);
+      await _repository.markDeleted(queueId: entry.id, documentId: doc.id);
+      return _Outcome.done;
+    } on BackupNotAuthenticatedException {
+      return _Outcome.stopAll;
+    } on BackupAuthCancelledException {
+      return _Outcome.stopAll;
+    } on BackupAuthInvalidException {
+      return _Outcome.stopAll;
+    } catch (e) {
+      final message = e is BackupException
+          ? e.userMessage
+          : 'Não foi possível excluir o arquivo no Drive.';
+      await _transientFailure(entry, doc, message);
+      return e is BackupException ? _Outcome.stopAll : _Outcome.done;
     }
   }
 

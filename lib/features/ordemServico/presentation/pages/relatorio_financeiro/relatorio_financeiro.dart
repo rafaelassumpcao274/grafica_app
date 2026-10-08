@@ -80,21 +80,54 @@ class RelatorioScreen extends ConsumerWidget {
                 error: (error, _) => Center(child: Text('Erro ao carregar relatório: $error')),
                 data: (ordens) {
                   final totais = _calcularTotais(ordens);
-                  return SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-                    child: Column(
-                      children: [
-                        _buildResumoCards(totais, currency),
-                        const SizedBox(height: 24),
-                        _buildListaOrdens(context, ref, ordens, currency, dateFmt),
-                        semOsAsync.maybeWhen(
-                          data: (semOs) => semOs.quantidade > 0
-                              ? _buildRodapeSemOS(semOs, currency)
-                              : const SizedBox.shrink(),
-                          orElse: () => const SizedBox.shrink(),
+                  // CustomScrollView + SliverList: as ordens (que crescem com o
+                  // histórico) só são montadas quando entram na tela, em vez
+                  // de todas de uma vez dentro de um Column.
+                  return CustomScrollView(
+                    slivers: [
+                      SliverPadding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            children: [
+                              _buildResumoCards(totais, currency),
+                              const SizedBox(height: 24),
+                              _buildCabecalhoOrdens(context, ordens),
+                            ],
+                          ),
                         ),
-                      ],
-                    ),
+                      ),
+                      if (ordens.isNotEmpty)
+                        SliverPadding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          sliver: SliverList.builder(
+                            itemCount: ordens.length,
+                            itemBuilder: (context, index) {
+                              final o = ordens[index];
+                              return _OrdemTile(
+                                resumo: o,
+                                currency: currency,
+                                dateFmt: dateFmt,
+                                onTap: () => ref
+                                    .read(relatorioFiltroProvider.notifier)
+                                    .update((f) => f.copyWith(
+                                        ordemServicoId: o.ordemServicoId)),
+                              );
+                            },
+                          ),
+                        ),
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                        sliver: SliverToBoxAdapter(
+                          child: semOsAsync.maybeWhen(
+                            data: (semOs) => semOs.quantidade > 0
+                                ? _buildRodapeSemOS(semOs, currency)
+                                : const SizedBox.shrink(),
+                            orElse: () => const SizedBox.shrink(),
+                          ),
+                        ),
+                      ),
+                    ],
                   );
                 },
               ),
@@ -113,13 +146,13 @@ class RelatorioScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.primaryBlue.withValues(alpha: 0.06),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
-        ],
+        ]),
       ),
       child: Row(
         children: [
@@ -244,8 +277,10 @@ class RelatorioScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildListaOrdens(BuildContext context, WidgetRef ref, List<OrdemServicoFinanceiroResumoDto> ordens,
-      NumberFormat currency, DateFormat dateFmt) {
+  /// Título da lista (ou o aviso de lista vazia). As próprias ordens são
+  /// montadas sob demanda pelo `SliverList` em `build`.
+  Widget _buildCabecalhoOrdens(
+      BuildContext context, List<OrdemServicoFinanceiroResumoDto> ordens) {
     if (ordens.isEmpty) {
       return Container(
         margin: const EdgeInsets.only(top: 8),
@@ -253,13 +288,13 @@ class RelatorioScreen extends ConsumerWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: [
+          boxShadow: AppShadows.of([
             BoxShadow(
               color: AppColors.primaryBlue.withValues(alpha: 0.04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
-          ],
+          ]),
         ),
         child: Center(
           child: Text('Nenhuma ordem no período/filtro selecionado',
@@ -268,25 +303,13 @@ class RelatorioScreen extends ConsumerWidget {
       );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Text('Ordens no período (${ordens.length})',
-              style: Theme.of(context).textTheme.titleLarge),
-        ),
-        const SizedBox(height: 12),
-        ...ordens.map((o) => _OrdemTile(
-              resumo: o,
-              currency: currency,
-              dateFmt: dateFmt,
-              onTap: () => ref
-                  .read(relatorioFiltroProvider.notifier)
-                  .update((f) => f.copyWith(ordemServicoId: o.ordemServicoId)),
-            )),
-        const SizedBox(height: 12),
-      ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text('Ordens no período (${ordens.length})',
+            style: Theme.of(context).textTheme.titleLarge),
+      ),
     );
   }
 
@@ -337,13 +360,13 @@ class _ResumoCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
+        boxShadow: AppShadows.of([
           BoxShadow(
             color: AppColors.primaryBlue.withValues(alpha: 0.08),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
-        ],
+        ]),
         gradient: gradient,
       ),
       child: Column(
@@ -397,13 +420,13 @@ class _OrdemTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: [
+          boxShadow: AppShadows.of([
             BoxShadow(
               color: AppColors.primaryBlue.withValues(alpha: 0.04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
-          ],
+          ]),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,

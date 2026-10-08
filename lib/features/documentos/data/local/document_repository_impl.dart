@@ -547,6 +547,87 @@ class DocumentRepositoryImpl implements DocumentRepository {
   }
 
   @override
+  Future<int> linkCount(int documentId) async {
+    final rows = await (db.select(db.documentOsLinkTable)
+          ..where((l) => l.documentId.equals(documentId)))
+        .get();
+    return rows.length;
+  }
+
+  @override
+  Future<String?> requestDelete(int documentId) {
+    return db.transaction(() async {
+      final doc = await (db.select(db.documentTable)
+            ..where((d) => d.id.equals(documentId)))
+          .getSingleOrNull();
+      if (doc == null || doc.deletedAt != null) return null;
+
+      final now = DateTime.now();
+      final onDrive = doc.driveFileId != null;
+
+      // Sai de qualquer OS e cancela envios ainda não concluídos.
+      await (db.delete(db.documentOsLinkTable)
+            ..where((l) => l.documentId.equals(documentId)))
+          .go();
+      await (db.update(db.documentSyncQueueTable)
+            ..where((q) =>
+                q.documentId.equals(documentId) &
+                q.status.isIn([_kQueuePending, _kQueueRunning, _kQueueError])))
+          .write(DocumentSyncQueueTableCompanion(
+        status: const Value(_kQueueDone),
+        updatedAt: Value(now),
+      ));
+
+      if (onDrive) {
+        await (db.update(db.documentTable)
+              ..where((d) => d.id.equals(documentId)))
+            .write(DocumentTableCompanion(
+          syncStatus: Value(DocumentSyncStatus.pendingDelete.dbValue),
+          deletedAt: Value(now),
+          updatedAt: Value(now),
+        ));
+        await db.into(db.documentSyncQueueTable).insert(
+              DocumentSyncQueueTableCompanion.insert(
+                documentId: documentId,
+                operation: 'DELETE',
+              ),
+            );
+      } else {
+        await (db.update(db.documentTable)
+              ..where((d) => d.id.equals(documentId)))
+            .write(DocumentTableCompanion(
+          syncStatus: Value(DocumentSyncStatus.deleted.dbValue),
+          deletedAt: Value(now),
+          updatedAt: Value(now),
+          localPath: const Value(null),
+        ));
+      }
+      await logEvent(documentId: documentId, eventType: 'DELETED');
+      return doc.localPath;
+    });
+  }
+
+  @override
+  Future<void> markDeleted({required int queueId, required int documentId}) {
+    return db.transaction(() async {
+      final now = DateTime.now();
+      await (db.update(db.documentTable)..where((d) => d.id.equals(documentId)))
+          .write(DocumentTableCompanion(
+        syncStatus: Value(DocumentSyncStatus.deleted.dbValue),
+        updatedAt: Value(now),
+      ));
+      await (db.update(db.documentSyncQueueTable)
+            ..where((q) => q.id.equals(queueId)))
+          .write(DocumentSyncQueueTableCompanion(
+        status: const Value(_kQueueDone),
+        lastError: const Value(null),
+        nextAttemptAt: const Value(null),
+        updatedAt: Value(now),
+      ));
+    });
+  }
+
+  @override
   Future<void> logEvent({
     required int documentId,
     required String eventType,
