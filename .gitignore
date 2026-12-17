@@ -46,3 +46,25 @@ app.*.map.json
 /linux/
 /windows/
 /macos/
+
+# Android / Gradle (gerados localmente)
+/android/build/
+/android/.gradle/
+/android/local.properties
+/android/app/.cxx/
+.kotlin/
+GeneratedPluginRegistrant.java
+
+# Chaves de assinatura e segredos
+*.jks
+*.keystore
+/android/key.properties
+
+# Arquivos gerados pelo Flutter para plataformas desktop (recriados no pub get)
+**/generated_plugin_registrant.*
+**/generated_plugins.cmake
+**/GeneratedPluginRegistrant.swift
+
+# Dumps de performance (DevTools) e arquivos de IDE locais
+/performace/
+.openidea/
