@@ -50,12 +50,16 @@ class CpfCnpjFormField extends StatelessWidget{
                 contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16)
             ),
             validator: validator,
+            // Aceita letras: o CNPJ passou a poder ser alfanumérico.
             inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
+              FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9./\-]')),
               DocumentInputFormatter()
             ],
+            textCapitalization: TextCapitalization.characters,
+            autocorrect: false,
+            enableSuggestions: false,
             onChanged: onChange,
-            keyboardType: TextInputType.number,
+            keyboardType: TextInputType.text,
             maxLength: 18,
           )
 

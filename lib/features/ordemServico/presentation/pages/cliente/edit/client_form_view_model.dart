@@ -74,7 +74,7 @@ class ClientFormViewModel extends ChangeNotifier {
       id: clienteId,
       nomeEmpresa: nameController.text,
       email: emailController.text,
-      documento: Documento(cpfController.text).toStringOnlyNumbers(),
+      documento: Documento(cpfController.text).normalized,
       telefone: telefoneController.text,
       contato: telefoneController.text,
     );

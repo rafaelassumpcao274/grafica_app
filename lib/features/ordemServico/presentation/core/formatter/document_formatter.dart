@@ -1,25 +1,22 @@
-import 'package:cpf_cnpj_validator/cnpj_validator.dart';
-import 'package:cpf_cnpj_validator/cpf_validator.dart';
+import '../../../domain/vos/documento.dart';
 
+/// Máscara de CPF (000.000.000-00) e de CNPJ, numérico ou alfanumérico
+/// (AA.AAA.AAA/AAAA-00).
 class DocumentFormatter {
+  static final RegExp _onlyDigits = RegExp(r'^\d+$');
 
+  static String formatter(String value) {
+    var v = Documento.normalize(value);
+    if (v.length > Documento.cnpjLength) v = v.substring(0, Documento.cnpjLength);
 
-
-
-  static String formatter(String value){
-
-    value = value.replaceAll(RegExp(r'\D'), '');
-    if (value.length < 11 || (value.length > 11 && value.length < 14)) {
-      return  value;
+    if (v.length == Documento.cpfLength && _onlyDigits.hasMatch(v)) {
+      return '${v.substring(0, 3)}.${v.substring(3, 6)}.'
+          '${v.substring(6, 9)}-${v.substring(9)}';
     }
-    if (value.length == 11) {
-      // CPF: 000.000.000-00
-      return CPFValidator.format(value);
+    if (v.length == Documento.cnpjLength) {
+      return '${v.substring(0, 2)}.${v.substring(2, 5)}.${v.substring(5, 8)}/'
+          '${v.substring(8, 12)}-${v.substring(12)}';
     }
-      // CNPJ: 00.000.000/0000-00
-     return CNPJValidator.format(value);
-
+    return v;
   }
-
-
 }

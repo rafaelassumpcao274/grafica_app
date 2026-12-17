@@ -33,4 +33,30 @@ void main() {
       expect(Documento('11.222.333/0001-81').toStringOnlyNumbers().length, 14);
     });
   });
+
+  group('CNPJ alfanumérico', () {
+    test('exemplo oficial da Receita (12.ABC.345/01DE-35) é válido', () {
+      expect(Documento('12ABC34501DE35').validator(), isNull);
+      expect(Documento('12.ABC.345/01DE-35').validator(), isNull);
+      expect(Documento('12abc34501de35').validator(), isNull);
+    });
+
+    test('dígito verificador errado ou não numérico é inválido', () {
+      expect(Documento('12ABC34501DE36').validator(), 'Documento não é válido');
+      expect(Documento('12ABC34501DE3A').validator(), 'Documento não é válido');
+    });
+
+    test('letras no lugar de um CPF não são válidas', () {
+      expect(Documento('1234567890A').validator(), 'Documento não é válido');
+    });
+
+    test('caractere repetido não é CNPJ', () {
+      expect(Documento('00000000000000').validator(), 'Documento não é válido');
+      expect(Documento('AAAAAAAAAAAA00').validator(), 'Documento não é válido');
+    });
+
+    test('normalized remove máscara e põe em maiúsculas', () {
+      expect(Documento('12.abc.345/01de-35').normalized, '12ABC34501DE35');
+    });
+  });
 }

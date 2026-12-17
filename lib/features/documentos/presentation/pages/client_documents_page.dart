@@ -31,6 +31,8 @@ class _ClientDocumentsPageState extends ConsumerState<ClientDocumentsPage> {
   List<ClientDocument> _documents = [];
   bool _loading = true;
   bool _wasSyncing = false;
+  bool _selecting = false;
+  final Set<int> _selected = {};
 
   @override
   void initState() {
@@ -75,6 +77,18 @@ class _ClientDocumentsPageState extends ConsumerState<ClientDocumentsPage> {
     if (await confirmDeleteDocument(context, ref, doc)) await _load();
   }
 
+  void _toggleSelecting() => setState(() {
+        _selecting = !_selecting;
+        _selected.clear();
+      });
+
+  void _toggle(ClientDocument doc) => setState(() {
+        if (!_selected.remove(doc.id)) _selected.add(doc.id);
+      });
+
+  Future<void> _share() => shareDocuments(
+      context, ref, _documents.where((d) => _selected.contains(d.id)).toList());
+
   @override
   Widget build(BuildContext context) {
     ref.listen<DocumentSyncController>(
@@ -100,6 +114,17 @@ class _ClientDocumentsPageState extends ConsumerState<ClientDocumentsPage> {
                   fillColor: Colors.white,
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12)),
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 12, top: 4),
+                child: TextButton.icon(
+                  onPressed: _documents.isEmpty ? null : _toggleSelecting,
+                  icon: Icon(_selecting ? Icons.close : Icons.share_outlined),
+                  label: Text(_selecting ? 'Cancelar' : 'Selecionar e compartilhar'),
                 ),
               ),
             ),
@@ -140,17 +165,38 @@ class _ClientDocumentsPageState extends ConsumerState<ClientDocumentsPage> {
                             final doc = _documents[index];
                             return DocumentTile(
                               document: doc,
-                              onTap: () => openDocument(context, doc),
+                              onTap: _selecting
+                                  ? () => _toggle(doc)
+                                  : () => openDocument(context, doc),
                               onRetry: () => _retry(doc),
-                              trailing: IconButton(
-                                tooltip: 'Excluir',
-                                icon: const Icon(Icons.delete_outline),
-                                onPressed: () => _delete(doc),
-                              ),
+                              trailing: _selecting
+                                  ? Checkbox(
+                                      value: _selected.contains(doc.id),
+                                      onChanged: (_) => _toggle(doc),
+                                    )
+                                  : IconButton(
+                                      tooltip: 'Excluir',
+                                      icon: const Icon(Icons.delete_outline),
+                                      onPressed: () => _delete(doc),
+                                    ),
                             );
                           },
                         ),
             ),
+            if (_selecting)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: _selected.isEmpty ? null : _share,
+                    icon: const Icon(Icons.share),
+                    label: Text(_selected.isEmpty
+                        ? 'Selecione arquivos'
+                        : 'Compartilhar (${_selected.length})'),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

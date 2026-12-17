@@ -49,6 +49,8 @@ class OsDocumentsSection extends ConsumerStatefulWidget {
 class _OsDocumentsSectionState extends ConsumerState<OsDocumentsSection> {
   bool _busy = false;
   bool _wasSyncing = false;
+  bool _selecting = false;
+  final Set<int> _selected = {};
 
   void _snack(String message) {
     if (!mounted) return;
@@ -92,15 +94,15 @@ class _OsDocumentsSectionState extends ConsumerState<OsDocumentsSection> {
     final clienteId = widget.clienteId;
     if (clienteId == null || _busy) return;
 
-    final result = await FilePicker.pickFiles(allowMultiple: true);
-    if (result == null || result.files.isEmpty || !mounted) return;
+    final picked = await FilePicker.pickFiles();
+    if (picked.isEmpty || !mounted) return;
 
     setState(() => _busy = true);
     final added = <ClientDocument>[];
     try {
       final intake = await ref.read(documentIntakeServiceProvider.future);
 
-      for (final f in result.files) {
+      for (final f in picked) {
         final path = f.path;
         if (path == null) continue;
         if (!mounted) return;
@@ -108,7 +110,8 @@ class _OsDocumentsSectionState extends ConsumerState<OsDocumentsSection> {
         try {
           final prepared = await intake.prepare(
             clienteId,
-            PickedLocalFile(path: path, name: f.name, size: f.size),
+            PickedLocalFile(
+                path: path, name: f.name, size: await f.length() ?? 0),
           );
 
           if (prepared.sameContent != null) {
@@ -174,6 +177,18 @@ class _OsDocumentsSectionState extends ConsumerState<OsDocumentsSection> {
       widget.onAdded(chosen);
     }
   }
+
+  void _toggleSelecting() => setState(() {
+        _selecting = !_selecting;
+        _selected.clear();
+      });
+
+  void _toggle(int id) => setState(() {
+        if (!_selected.remove(id)) _selected.add(id);
+      });
+
+  Future<void> _share() => shareDocuments(context, ref,
+      widget.documentos.where((d) => _selected.contains(d.id)).toList());
 
   Future<void> _retry(ClientDocument doc) async {
     final repo = await ref.read(documentRepositoryProvider.future);
@@ -249,6 +264,16 @@ class _OsDocumentsSectionState extends ConsumerState<OsDocumentsSection> {
               ],
             ),
             const SizedBox(height: 8),
+            if (widget.documentos.isNotEmpty)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: _toggleSelecting,
+                  icon: Icon(_selecting ? Icons.close : Icons.share_outlined),
+                  label: Text(
+                      _selecting ? 'Cancelar' : 'Selecionar e compartilhar'),
+                ),
+              ),
             if (widget.documentos.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
@@ -260,15 +285,33 @@ class _OsDocumentsSectionState extends ConsumerState<OsDocumentsSection> {
                 const Divider(height: 1),
                 DocumentTile(
                   document: doc,
-                  onTap: () => openDocument(context, doc),
+                  onTap: _selecting
+                      ? () => _toggle(doc.id)
+                      : () => openDocument(context, doc),
                   onRetry: () => _retry(doc),
-                  trailing: IconButton(
-                    tooltip: 'Remover da OS (o arquivo continua no Drive)',
-                    icon: const Icon(Icons.close),
-                    onPressed: () => widget.onRemoved(doc.id),
-                  ),
+                  trailing: _selecting
+                      ? Checkbox(
+                          value: _selected.contains(doc.id),
+                          onChanged: (_) => _toggle(doc.id),
+                        )
+                      : IconButton(
+                          tooltip: 'Remover da OS (o arquivo continua no Drive)',
+                          icon: const Icon(Icons.close),
+                          onPressed: () => widget.onRemoved(doc.id),
+                        ),
                 ),
               ],
+            if (_selecting)
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: _selected.isEmpty ? null : _share,
+                  icon: const Icon(Icons.share),
+                  label: Text(_selected.isEmpty
+                      ? 'Selecione arquivos'
+                      : 'Compartilhar (${_selected.length})'),
+                ),
+              ),
             if (pendentes > 0)
               Align(
                 alignment: Alignment.centerLeft,

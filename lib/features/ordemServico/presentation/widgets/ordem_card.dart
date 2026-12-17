@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:unilith_app/features/ordemServico/domain/entities/ordemservico.dart';
 
 import '../core/theme.dart';
-import '../pages/ordem_servico/edit/ordem_servico_form_page.dart';
+import '../pages/ordem_servico/view/ordem_servico_view_page.dart';
 
 class OrdemCard extends StatelessWidget {
   final OrdemServico ordem;
@@ -36,7 +36,7 @@ class OrdemCard extends StatelessWidget {
               context,
               MaterialPageRoute(
                 builder: (context) =>
-                    OrdemServicoForm(ordemId: ordem.id),
+                    OrdemServicoViewPage(ordemId: ordem.id),
               ),
             );
           },

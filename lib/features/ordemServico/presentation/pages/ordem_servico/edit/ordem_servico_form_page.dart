@@ -6,6 +6,7 @@ import 'package:unilith_app/features/ordemServico/presentation/widgets/component
 import 'package:unilith_app/features/ordemServico/presentation/widgets/papel/papel_bottom_sheet.dart';
 
 import '../../../../../documentos/presentation/widgets/documents_step_sheet.dart';
+import '../../../../../documentos/presentation/widgets/os_linked_documents_panel.dart';
 import '../../../../domain/entities/via_cores_ordem_servico.dart';
 import '../../../core/theme.dart';
 import '../../../widgets/cliente/cliente_autocomplete.dart';
@@ -30,6 +31,7 @@ class OrdemServicoForm extends ConsumerStatefulWidget {
 
 class _OrdemServicoFormPageState extends ConsumerState<OrdemServicoForm> {
   bool _loaded = false;
+  bool _showFiles = false;
 
 
 
@@ -66,6 +68,44 @@ class _OrdemServicoFormPageState extends ConsumerState<OrdemServicoForm> {
                 text: widget.ordemId == null
                     ? 'Nova Ordem de Serviço'
                     : 'Editar Ordem de Serviço'),
+            if (widget.ordemId != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<bool>(
+                    showSelectedIcon: false,
+                    segments: const [
+                      ButtonSegment(
+                          value: false,
+                          icon: Icon(Icons.description_outlined),
+                          label: Text('Dados')),
+                      ButtonSegment(
+                          value: true,
+                          icon: Icon(Icons.attach_file),
+                          label: Text('Arquivos')),
+                    ],
+                    selected: {_showFiles},
+                    onSelectionChanged: (v) =>
+                        setState(() => _showFiles = v.first),
+                  ),
+                ),
+              ),
+            Expanded(
+              child: _showFiles && widget.ordemId != null
+                  ? OsLinkedDocumentsPanel(
+                      ordemId: widget.ordemId!,
+                      clienteId: viewModel.selectedCliente?.id,
+                      clienteNome: viewModel.selectedCliente?.nomeEmpresa,
+                    )
+                  : _buildFormBody(viewModel),
+            )
+          ],
+        )));
+  }
+
+  Widget _buildFormBody(OrdemServicoViewModel viewModel) {
+    return Column(children: [
             Expanded(
               // ListView em vez de SingleChildScrollView + Column: só cria os
               // widgets das seções que aparecem na tela (o restante é montado
@@ -184,8 +224,7 @@ class _OrdemServicoFormPageState extends ConsumerState<OrdemServicoForm> {
                 ),
               ),
             )
-          ],
-        )));
+    ]);
   }
 
   Widget _buildNumeracaoSwitch(OrdemServicoViewModel viewModel) {

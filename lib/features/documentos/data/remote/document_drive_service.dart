@@ -249,6 +249,22 @@ class DocumentDriveService {
     }
   }
 
+  /// Baixa o arquivo do Drive para [target].
+  Future<void> download(String fileId, File target) async {
+    try {
+      final media = await _api.files.get(fileId,
+          downloadOptions: drive.DownloadOptions.fullMedia) as drive.Media;
+      final sink = target.openWrite();
+      try {
+        await media.stream.pipe(sink);
+      } finally {
+        await sink.close();
+      }
+    } catch (e) {
+      throw _mapError(e);
+    }
+  }
+
   /// Endereço para abrir o arquivo no navegador/app do Drive.
   static Uri viewUri(String fileId) =>
       Uri.parse('https://drive.google.com/file/d/$fileId/view');
